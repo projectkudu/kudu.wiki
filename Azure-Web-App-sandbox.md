@@ -152,7 +152,7 @@ Given the above background information, the following are numerical limits which
 
 These limits apply to each sandbox and therefore represent the sum usage of all the processes within the given sandbox.  
 
-| Limit name | Description | Free/Shared Limit | Basic+ Limit |
+| Limit name | Description | Free/Shared/Consumption Limit | Basic+ Limit |
 | ---------- | ----------- | ----------------- | ------------ |
 | Threads | Number of threads| 512 | Unlimited |
 | Processes | Number of processes | 32 | Unlimited |
