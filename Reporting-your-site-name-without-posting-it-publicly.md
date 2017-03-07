@@ -11,3 +11,7 @@ However, if you prefer not to share it publicly on the forum or in a Github issu
 ## What if you can't even create a site
 
 If things are so broken for you that you are not even able to create a new site, you can still convey to us information about your subscription by creating a dummy storage account in your subscription and sharing its name.
+
+## What about Function Apps
+
+See https://github.com/Azure/azure-webjobs-sdk-script/wiki/Sharing-Your-Function-App-name-privately for alternate instructions.
