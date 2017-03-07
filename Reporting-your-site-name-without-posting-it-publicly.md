@@ -14,4 +14,4 @@ If things are so broken for you that you are not even able to create a new site,
 
 ## What about Function Apps
 
-See https://github.com/Azure/azure-webjobs-sdk-script/wiki/Sharing-Your-Function-App-name-privately for alternate instructions.
+See [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Sharing-Your-Function-App-name-privately) for alternate easier instructions that are specific to Function Apps.
