@@ -4,6 +4,6 @@ Sometimes, things that you do from your WebJob or script may not work as you exp
 
 When you're in that situation, instead of directly reporting the problem as a Deployment or WebJob issue, the first step is to try running the same logic outside of those context, which will help isolate the steps.
 
-The simplest way to do this is to use [[Kudu Console]]. In the Console, you can easily drag and drop and tool you want to test from your local machine, and run them directly.
+The simplest way to do this is to use [[Kudu Console]]. In the Console, you can easily drag and drop any tool you want to test from your local machine, and run them directly.
 
 Then, when it's time to report the issue, you will be able to provide much simpler and targeted repro steps that will help speed up the investigation.
