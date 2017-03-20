@@ -7,7 +7,7 @@ Note that in addition to using App Settings, you can specify those settings in y
 
 ### Adding flags to the msbuild command line
 
-Use this flag to add things at the end of the msbuild command line, such that it overrides any previous parts of the default command line.
+Use this flag to add things at the end of t10 minhe msbuild command line, such that it overrides any previous parts of the default command line.
 
 e.g. to choose the Debug build configuration (default is Release) and apply a chained config transform, you could have:
 
@@ -91,6 +91,7 @@ By default, when your build process launches some command, it's allowed to run f
 
     SCM_COMMAND_IDLE_TIMEOUT=600
 
+Note that on Azure, there is a general idle request timeout that will cause clients to get disconnected after 230 seconds. However, the command will still continue running server-side after that.
 
 ### Changing the timeout of the log streaming feature
 
