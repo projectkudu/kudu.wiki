@@ -224,6 +224,8 @@ When separation enabled (the default), the main site and scm site run in differe
 - With separation, when you stop the site, the scm site is still running, and you can continue to use git and msdeploy.
 - With separation, the Main and scm sites each have their own local files. So you won't see the Main site's temp files from Kudu console.
 
+Please be aware that turning off separation is considered to be a legacy mode that is no longer fully supported.
+
 ### Pre-start the SCM site as part of site creation (needs to be set in the site creation call)
 
     WEBSITE_START_SCM_ON_SITE_CREATION=true
