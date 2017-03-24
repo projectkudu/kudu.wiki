@@ -31,6 +31,13 @@ For PowerShell, it takes a little bit of crazy syntax, but the following works:
 | `2>&1`                          | Redirect standard error (2) to standard output (1)      |
 | `echo`                          | Alias to `Write-Output`. Same effect as `Out-Default`. Necessary to work around [this console host window title behavior](https://github.com/projectkudu/KuduScript/pull/33#issuecomment-143817501)
 
+Bash scripts are supported as well, on both Windows and Linux:
+
+    [config]
+    command = bash deploy.sh
+
+Note that on Linux, bash scripts *must* have Unix-style (LF) line endings! If you are developing on Windows, make sure to configure your editor properly, as well as [git](https://help.github.com/articles/dealing-with-line-endings/).
+
 ## Deploying a specific ASP.NET 4.x project file (i.e. a WAP)
 
 You can specify the path to the project file, relative to the root of your repo. **Note that this is not a path to the solution file (.sln), but to the project file (.csproj/.vbproj)**. The reason for this is that Kudu only builds the minimal dependency tree for this project, and avoids building unrelated projects in the solution that are not needed by the web project.
