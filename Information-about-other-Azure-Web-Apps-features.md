@@ -1,4 +1,5 @@
 * [[Full stopping a Web App]]
+* [[Creating a slot using Resource Explorer]]
 * [[Understanding site swaps]]
 * [[Deploying Perl apps]]
 * [[Investigating msdeploy ARM failures]]
