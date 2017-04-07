@@ -100,3 +100,17 @@ Response body:
   "trigger_url": "https://functionsbay.azurewebsites.net/api/HttpTriggerNodeJS1?code=xyzxyzxyzxyzxyz"
 }
 ```
+
+### Syncing the function app's triggers
+
+    post /subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{functionapp}/syncfunctiontriggers?api-version=2015-08-01
+
+Request body should be empty.
+
+Response body:
+
+```json
+{
+  "status":"success"
+}
+```
