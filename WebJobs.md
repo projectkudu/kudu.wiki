@@ -159,6 +159,7 @@ Here is an example schedule that will run once every minute:
 [More samples](https://code.google.com/p/ncrontab/wiki/CrontabExamples)
 
 > Note samples are missing the seconds field, to make them work just add `0` as the first field to make them 6 fields total.
+
 > In Azure environment, the scheduled webjob will only run on one instance (or worker).   This is achieved by using file lock mechanism while the webjob is running.   If the webjob happens to run for a very short time, there could be a race condition (such as clock sku) to cause another instance to later start up on the same schedule (since it detects no lock).   The workaround is to make sure the webjob run for a certain period of time (say at least 5 seconds assuming schedule interval is greater).      
 
 ## settings.jobs reference ##
