@@ -88,11 +88,9 @@ This works both when deploying directly from Visual Studio (WebDeploy), or via g
 
 ## Graceful Shutdown ##
 
-Graceful shutdown is the ability to notify the job process that it's going to shutdown and a wait period for the process to go down by itself before killing it.
+Graceful shutdown is the ability to notify the job process that it's going to shut down and wait a period of time for the process to go down by itself before killing it.
 
-The shutdown can happen on this cases: the site is getting stopped/restarted, the job is getting stopped, the app settings configuration (of the site) is changed, ```web.config``` is updated, the job binaries are updated.
-
-The graceful shutdown feature works slightly different for continuous and triggered jobs:
+The graceful shutdown feature works slightly different for continuous and triggered jobs.
 
 ### Continuous ###
 
@@ -104,11 +102,27 @@ Then there is a default period of **5** seconds waiting for the job process to s
 
 When a shutdown request is detected there is a **30** seconds default waiting period for the job process to stop.
 
-You can change the grace period of a job by specifying it (in seconds) in the [settings.job](#settingsjobs-reference) file where the name of the setting is **stopping\_wait_time** like so:
+### Changing the shutdown wait time
+
+You can change the grace period of a job by specifying it (in seconds) in the [settings.job](#settingsjobs-reference) file where the name of the setting is **stopping_wait_time** like so:
 
 ```{ "stopping_wait_time": 60 }```
 
-This sample will have the job grace period at 60 seconds instead of the default.
+This sample will have the job grace period at 60 seconds instead of the default (but see hard shutdown discussion below).
+
+### Soft vs Hard shutdowns
+
+There are several scenarios that can trigger a WebJobs shutdown. In some cases, it is possible to extend to shut down period indefinitely (soft), while in others it is limited to at most 30 seconds (hard). What determines whether a shutdown is 'hard' is whether the Web App itself needs to restart.
+
+Hard shutdowns:
+
+- The Web App is restarted
+- The VM the Web App lives on needs to be upgraded, and the Web App needs to be moved to a different VM
+
+Soft shutdowns:
+
+- The WebJob is stopped (only applies to continuout WebJobs)
+- The WebJobs files are updated 
 
 
 ## WebJob Working Directory ##
