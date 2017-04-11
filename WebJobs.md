@@ -121,7 +121,7 @@ Hard shutdowns:
 
 Soft shutdowns:
 
-- The WebJob is stopped (only applies to continuout WebJobs)
+- The WebJob is stopped (only applies to continuous WebJobs)
 - The WebJobs files are updated 
 
 
