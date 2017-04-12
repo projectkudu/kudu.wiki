@@ -172,3 +172,7 @@ If you look under `D:\home\LogFiles\Transform` you should see a log that gives i
 #### Disabling the private extension transform
 
 If you run into problems and hose your site, all you have to do is set `WEBSITE_PRIVATE_EXTENSIONS=0` in the site AppSettings, and none of your XDT will be applied. After disabling it, you can still look at the previous 'bad' `applicationhost.config`. You will find it at the root on the %TMP% folder (from the Kudu Console).
+
+#### Running transforms locally
+
+This is the XDT transformation package used by Azure App Service: https://www.nuget.org/packages/Microsoft.Web.Xdt/1.4.0. You should be able to use it locally to test transform operations outside of App Service.
