@@ -176,7 +176,7 @@ Here is an example schedule that will run once every minute:
 
 > In Azure environment, the scheduled webjob will only run on one instance (or worker).   This is achieved by using file lock mechanism while the webjob is running.   If the webjob happens to run for a very short time, there could be a race condition (such as clock sku) to cause another instance to later start up on the same schedule (since it detects no lock).   The workaround is to make sure the webjob run for a certain period of time (say at least 5 seconds assuming schedule interval is greater).      
 
-## settings.jobs reference ##
+## settings.job reference ##
 
 An optional `settings.job` file can be deployed with a WebJob to tweak various settings. This file must be located at the root of the WebJobs's folder, along side your WebJob's script (e.g. in `wwwroot\app_data\jobs\triggered\{job name}` or `wwwroot\app_data\jobs\continuous\{job name}`).
 
