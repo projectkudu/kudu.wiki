@@ -21,7 +21,8 @@ One key point about the user-level credentials is that since you specifically se
 
 ## Site-level credentials (aka Publish Profile Credentials)
 
-These are the credentials that are automatically generated for each site. In order to see them, you need to download the 'publish profile', which you can do in the Dashboard tab of a site just above the 'Reset deployment credentials' link we discussed above.
+These are the credentials that are automatically generated for each site. In order to see them, you need to download the **Publish Profile**, which you can do in the **Overview** blade of a site.
+The same credentials are also exposed through the _Properties_ blade under **Deployment Trigger URL**.
 
 The publish profile is an XML file that contains both WebDeploy and FTP related things. If you glance in there, you will easily locate the credentials. They look like:
 
