@@ -25,11 +25,16 @@ All pre-installed Site Extensions are under `%ProgramFiles(x86)%\SiteExtensions`
             Kudu
                 extension.xml
                 1.24.12345
-                    applicationHost.xdt
+                    scmApplicationHost.xdt
                     kudu bits...
                 1.24.34567-preview
-                    applicationHost.xdt
+                    scmApplicationHost.xdt
                     kudu bits...
+
+**Note**: you should use either `ApplicationHost.xdt` or `scmApplicationHost.xdt`:
+
+- If only transforming the scm site, use `scmApplicationHost.xdt`
+- If transforming the runtime site (or both, which is very rare), use `ApplicationHost.xdt`.
 
 `extension.xml` has the following format:
 
@@ -53,14 +58,14 @@ To become pre-installed site extension, partners must first contact the Windows 
 
             extension.xml
             /1.25.21217.582
-                applicationHost.xdt
+                scmApplicationHost.xdt
                 kudu bits... 
 
 Or `Monaco.1.0.0-20130906.zip` layout should be
 
             extension.xml
             /1.0.0-20130906
-                applicationHost.xdt
+                scmApplicationHost.xdt
                 Monaco bits... 
 
 After installation on Windows Azure, it will be lay out (unzip) exactly to `%ProgramFiles(x86)%\SiteExtensions\<extension>`
