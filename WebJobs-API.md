@@ -231,10 +231,13 @@ In the http response, you get back a location attribute, with a URL to the detai
         error_url: "http://.../vfs/data/jobs/triggered/jobName/20131103120400/error_20131103120400.log",
         url: "http://.../triggeredwebjobs/jobName/history/20131103120400",
         trigger: "Schedule - 0 0 0 * * *"
-      }
+      },
+      ...
     ]
 }
 ```
+**Note**: The job history is kept in **D:\home\data\jobs\triggered\jobName folder**.   Each history of job is kept under different folder by datetime of the execution.  The api returns all job history in datetime descending order (meaning latest on top).
+
 
 ### Get a specific run for a specific triggered job ###
 
