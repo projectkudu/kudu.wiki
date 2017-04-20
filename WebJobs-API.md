@@ -236,8 +236,7 @@ In the http response, you get back a location attribute, with a URL to the detai
     ]
 }
 ```
-**Note**: The job history is kept in **D:\home\data\jobs\triggered\jobName folder**.   Each history of job is kept under different folder by datetime of the execution.  The api returns all job history in datetime descending order (meaning latest on top).
-
+**Note**: The job history is kept in **D:\home\data\jobs\triggered\jobName folder**.   Each history of job is kept under different folder by datetime of the execution.  The api returns all job history in datetime descending order (meaning latest on top).  We only keep at most recent **50** job history (configurable by WEBJOBS_HISTORY_SIZE appSettings).
 
 ### Get a specific run for a specific triggered job ###
 
