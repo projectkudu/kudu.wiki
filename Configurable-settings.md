@@ -236,6 +236,12 @@ This can be useful in some scenarios where they can get out of sync.
 
     WEBSITE_SKIP_ALL_BINDINGS_IN_APPHOST_CONFIG=1
 
+### Limit the scaling of function apps
+
+Set a maximum number of instances that a function app can scale to. It is only honored for a limit of up to 20. **Note that this is not yet fully supported**
+
+    WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT=7
+
 ### Site Extensions gallery feed url
 
 Each site gets the site extensions feed from a configurable Url. If it is not set, the behavior is equivalent to
