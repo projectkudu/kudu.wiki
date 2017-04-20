@@ -236,7 +236,7 @@ This can be useful in some scenarios where they can get out of sync.
 
     WEBSITE_SKIP_ALL_BINDINGS_IN_APPHOST_CONFIG=1
 
-There is another setting that can be added in addition to the previous one to generate one binding, just to make WCF happy:
+There is another setting that can be used as an alternative to the previous one to generate just one fixed binding, to make WCF happy in some scenarios:
 
     WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG=1
 
