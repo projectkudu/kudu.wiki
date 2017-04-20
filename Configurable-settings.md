@@ -236,6 +236,10 @@ This can be useful in some scenarios where they can get out of sync.
 
     WEBSITE_SKIP_ALL_BINDINGS_IN_APPHOST_CONFIG=1
 
+There is another similar setting that generates one binding to make WCF happy:
+
+    WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG=1
+
 ### Limit the scaling of function apps
 
 Set a maximum number of instances that a function app can scale to. It is only honored for a limit of up to 20. **Note that this is not yet fully supported**
