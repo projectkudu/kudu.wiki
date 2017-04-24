@@ -138,11 +138,11 @@ Also, the size of the cache can be changed (default is 300MB):
 
 ### Turning on the 'dynamic cache' feature.
 
-Full content caching:
+Full content caching: caches both file content and directory/file metadata (timestamps, size, directory content):
 
     WEBSITE_DYNAMIC_CACHE=1
 
-Directory metadata caching:
+Directory metadata caching: will not cache content of the files, only the directory/file metadata (timestamps, size, directory content). That results in much less local disk use:
 
     WEBSITE_DYNAMIC_CACHE=2
 
