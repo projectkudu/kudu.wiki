@@ -18,6 +18,8 @@ You can use it to run arbitrary external commands. One good use case is to run g
 
 For example, instead of typing 'cd site', you can just click on the site folder in the folder UI. The nice thing is that the console window then automatically navigates to the same folder, so the two halves of the Console are working together.
 
+Note: by default, it only displays up to 300 items. This limit can be overridden by adding a 'maxViewItems' key and value to your browser's localStorage.
+
 ## Download files and folder
 
 In the UI, next to each file and folder, there is a down arrow icon that lets you download the item.
