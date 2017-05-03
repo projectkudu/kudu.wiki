@@ -47,35 +47,29 @@ But to make things easier, you can use the azure-cli tool which will actually ge
 
 **With** Microsoft Azure Web Apps you can deploy your website by simply pushing your git repository, this will automatically deploy your website, and if you want to control this deployment flow you can use the custom deployment feature.
 
-To make it easy on us there is a custom deployment script generator feature in the azure-cli tool that will simplify the whole process, basically it will generate a script that has the same logic as the automatic deployment one only now you can change it and also run it locally to test it.
+To make it easy on us there is a custom deployment script generator tool called kuduscript that will simplify the whole process, basically it will generate a script that has the same logic as the automatic deployment one only now you can change it and also run it locally to test it.
 
 All you have to do is:
 
-a. Install [node.js](http://nodejs.org/), this is required to run the azure-cli tool.
+a. Install [node.js](http://nodejs.org/), this is required to run the kuduscript tool.
 
-b. Install the [azure-cli](http://www.windowsazure.com/en-us/manage/linux/other-resources/command-line-tools/) tool, it'll also give you some cool features on managing azure related resources directly from the command-line:
+b. Install the [kuduscript](https://github.com/projectkudu/KuduScript) tool:
 
-    npm install azure-cli -g
+    npm install kuduscript -g
 
-c. Switch azure console to _asm_ mode
+c. Go to the root of your repository (from which you deploy your site).
 
-    azure config mode asm
+d. Run it with `--help` to get the options:
 
-d. Go to the root of your repository (from which you deploy your site).
-
-e. Run the custom deployment script generator command:
-
-    azure site deploymentscript [options]
-
-You can find help on the [options] by using the -h flag.
+    kuduscript --help
 
 For example to create a script for deploying an asp.net web application you do the following:
 
-    azure site deploymentscript --aspWAP pathToYourWebProjectFile.csproj -s pathToYourSolutionFile.sln
+    kuduscript -y --aspWAP pathToYourWebProjectFile.csproj -s pathToYourSolutionFile.sln
 
 Or for deploying a node website:
 
-    azure site deploymentscript --node
+    kuduscript -y --node
 
 Any of these commands will generate the files required to deploy your site, mainly:
 
@@ -118,13 +112,12 @@ Some Prerequisites:
 
 1. Assuming git is installed and the websites are in a local git repository.
 2. Install [node.js](http://nodejs.org/).
-3. Install [azure-cli](http://www.windowsazure.com/en-us/manage/linux/other-resources/command-line-tools/) by 
-running the following command: `npm install azure-cli -g`
+3. Install kuduscript as above
 
 
 ### (a) First let's generate a deployment script for the node.js website:
 - Go to the root of the repository.
-- Enter the following command: `azure site deploymentscript --node --sitePath nodejs`
+- Enter the following command: `kuduscript -y --node --sitePath nodejs`
 - Where "nodejs" is the path to the node.js website directory.
 
 ![2012-12-20-azure-website-custom-deployment-part-3_md1](https://cloud.githubusercontent.com/assets/4468967/10491864/aa9bc2c2-725d-11e5-9363-a65393e2c270.png)
@@ -141,7 +134,7 @@ running the following command: `npm install azure-cli -g`
 
 At the root of the repository enter the command:
 
-    azure site deploymentscript --aspWAP mvc4\Mvc4WebApplication\Mvc4WebApplication.csproj -s mvc4\Mvc4WebApplication.sln
+    kuduscript -y --aspWAP mvc4\Mvc4WebApplication\Mvc4WebApplication.csproj -s mvc4\Mvc4WebApplication.sln
 
 ![2012-12-20-azure-website-custom-deployment-part-3_md2](https://cloud.githubusercontent.com/assets/4468967/10491869/aaa01520-725d-11e5-9a77-9d7410e05f30.png)
 
