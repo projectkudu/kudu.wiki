@@ -246,6 +246,12 @@ Set a maximum number of instances that a function app can scale to. It is only h
 
     WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT=7
 
+### Automatically run funcpack on Function App git deployments
+
+[funcpack](https://github.com/Azure/azure-functions-pack) runs WebPack, turning large npm trees into single files, which can improve cold start greatly.
+
+    SCM_USE_FUNCPACK=1
+
 ### Site Extensions gallery feed url
 
 Each site gets the site extensions feed from a configurable Url. If it is not set, the behavior is equivalent to
