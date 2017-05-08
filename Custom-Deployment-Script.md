@@ -4,7 +4,7 @@ See also: [Customizing Deployments](https://github.com/projectkudu/kudu/wiki/Cus
 
 -----
 
-#Custom Deployment Scripts For Microsoft Azure Web Apps (Websites) Using Git Deployment
+# Custom Deployment Scripts For Microsoft Azure Web Apps (Websites) Using Git Deployment
 
 The coolest feature on Microsoft Azure Web Apps is the ability to deploy your website using git.
 Do a `git push` and bam you're done and deployed within seconds.
