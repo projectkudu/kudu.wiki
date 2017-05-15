@@ -202,7 +202,7 @@ PDF generators failing due to restriction mentioned above:
 
 The following PDF generators *are* supported:
 
-- SQL Reporting framework: requires the site to run in Basic or higher (not that this does *not* work today with Functions in Dynamic mode)
+- SQL Reporting framework: requires the site to run in Basic or higher (not that this currently does *not* work Functions apps)
 - EVOPDF: See http://www.evopdf.com/azure-html-to-pdf-converter.aspx for vendor solution
 - Telerik reporting: requires the site to run in Basic or higher. More info [here](http://www.telerik.com/forums/out-of-memory-in-azure-websites#yDA-ydAnBEOF0qKbHljCvw)
 - Rotativa / wkhtmltopdf: requires the site to run in Basic or higher.
