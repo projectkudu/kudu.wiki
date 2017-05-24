@@ -61,6 +61,13 @@ This can be done using the following steps:
 - Take the full deploy URL above, and replace `/deploy` with `/api/sshkey?ensurePublicKey=1`. So it'll look like `https://$mysite:BigRandomPassword@mysite.scm.azurewebsites.net/api/sshkey?ensurePublicKey=1`
 - Run `curl` on this URL, which returns an SSH public key. It's returned as a JSON string, so you'll need to remove the quotes. It should look like `ssh-rsa AAAAB3NzaC1etc...`
 - Set this string as a 'deploy key' on your GitHub/Bitbucket/GitLab repository.
+- To configure support for `ssh-dss` algorithm, add `HostKeyAlgorithms ssh-dss` to d:\home\.ssh\config.
+
+```
+HOST *
+  StrictHostKeyChecking no
+  HostKeyAlgorithms ssh-dss
+```
 
 ### Test that everything works
 
