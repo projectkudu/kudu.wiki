@@ -38,9 +38,15 @@ In either case, start by completely cleaning your repository to make sure it has
 
 ### Local deployment using msbuild
 
-Go to the folder that has your `.sln` file, and run the following command (adjust the path to the `.csproj` for your scenario). This is what Kudu runs by default when you deploy (it can be overridden if you have custom deployment script):
+Go to the folder that has your `.sln` file, and run the following command (adjust the path to the `.csproj` for your scenario). This is what Kudu runs by default when you deploy (it can be overridden if you have custom deployment script).
 
-    msbuild MyMvcApp\MyMvcApp.csproj /nologo /verbosity:m /t:Build /t:pipelinePreDeployCopyAllFilesToOneFolder /p:_PackageTempDir="d:\mysite";AutoParameterizationWebConfigConnectionStrings=false;Configuration=Release;UseSharedCompilation=false /p:SolutionDir="."
+For classic .NET:
+
+    msbuild MyMvcApp\MyMvcApp.csproj /nologo /verbosity:m /t:Build /t:pipelinePreDeployCopyAllFilesToOneFolder /p:_PackageTempDir="c:\mysite";AutoParameterizationWebConfigConnectionStrings=false;Configuration=Release;UseSharedCompilation=false /p:SolutionDir="."
+
+And for .NET Core:
+
+    msbuild ASPNetCore\ASPNetCore.csproj /p:PublishUrl="c:\mysite" /p:DeployOnBuild=true /p:Configuration=Release /p:WebPublishMethod=FileSystem /p:DeployTarget=WebPublish /p:AutoParameterizationWebConfigConnectionStrings=false /p:SolutionDir="."
 
 ### Testing the resulting files
 
