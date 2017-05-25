@@ -257,3 +257,7 @@ Set a maximum number of instances that a function app can scale to. It is only h
 Each site gets the site extensions feed from a configurable Url. If it is not set, the behavior is equivalent to
 
     SCM_SITEEXTENSIONS_FEED_URL=http://www.siteextensions.net/api/v2/
+
+To use NuGet.org, set it to:
+
+    SCM_SITEEXTENSIONS_FEED_URL=https://www.nuget.org/api/v2/
