@@ -40,6 +40,7 @@ We use the following logic to decide which file is the script to run within the 
 * **WEBJOBS_IDLE_TIMEOUT** - Time in seconds after which we'll abort a running triggered job's process if it's in idle, has no cpu time or output (Only for triggered jobs).
 * **WEBJOBS_HISTORY_SIZE** - Maximum number of runs kept in the history directory for a triggered job. The default is 50.
 * **WEBJOBS_STOPPED** - Set this setting to **1** to disable running any job (will also stop all currently running jobs).
+* **WEBJOBS_DISABLE_SCHEDULE** - Set this to 1 to turn off all scheduled triggering. Unlike with `WEBJOBS_STOPPED`, WebJobs can still be manually invoked.
 * **WEBJOBS_ROOT_PATH** - Location of webjob files, you can specify an absolute path, or otherwise the value will be combined with the default root path: `D:/home/site/wwwroot/` + `WEBJOBS_ROOT_PATH(relative)`
 
 ## Environment Settings ##
