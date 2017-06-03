@@ -1,8 +1,50 @@
+## S62 (04/2017)
+* Compiled function apps deployment support
+* Support specifying a name to ZipController when downloading a directory
+* New WEBJOBS_DISABLE_SCHEDULE flag
+* Remove support for old xproj Core projects
+* Linux changes
+
+## S61 (03/2017)
+* Logic app sync support
+* Function changes
+
+## S60 (02/2017)
+* Improved dotnet Core support
+* Linux fixes 
+
+## S59 (10/2016)
+* Improve WebJob logging and watcher error handling
+* Dotnet Core Preview2/Preview3 support
+* Autoswap improvements
+* Linux fixes
+
+## S58 (08/2016)
+* Optimize startup assembly loading
+* Use nuget.exe 3.5 RTM
+* Editor improvements
+* Functions related fixes
+
+## S57 (07/2016)
+* Use nuget.exe 3.5.0-rc1
+* Add new SCM_MAX_RANDOM_START_DELAY flag
+
+## S56 (06/2016)
+* Changes to support ASP.NET Core GA
+* Remove support for pre-installed site extensions
+* More autoswap fixes 
+
+## S55 (05/2016)
+*  Use NuGet 3.5 beta 2
+*  Autoswap fixes
+
 ## S54 (04/2016)
+* Support ASP.NET Core RC2
 * Add initial Mono support (not yet complete)
 * Initial work to move up to newer git version
 * Update to latest semver to fix Node/npm version handling
 * Use newest nuget.exe beta to get ready for .NET Core RC2
+* More function changes
 
 ## S53 (03/2016)
 * Yet more Azure Functions support :)
