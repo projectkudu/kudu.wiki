@@ -44,6 +44,8 @@ Use the following steps:
 
 Use your repo's URL when setting this up. This will allow the 'sync' button in the portal to work.
 
+Note: this may not work with private GitHub repos (see [issue](https://github.com/projectkudu/kudu/issues/2464)). In that case, you may need to set it up as Local Git instead.
+
 ### Set up a Web Hook so Kudu gets notified when a deployment happens
 
 The hook URL is the `/deploy` path on the Kudu service. So it looks like `https://mysite.scm.azurewebsites.net/deploy`. But since the service uses basic auth, you need to pass the creds in the URL. Typically, you'll want to use the site-level credentials here and not the user credentials (see [[Deployment-credentials]]). So the full URL will look like `https://$mysite:BigRandomPassword@mysite.scm.azurewebsites.net/deploy`
