@@ -111,6 +111,9 @@ You can change the grace period of a job by specifying it (in seconds) in the [s
 
 This sample will have the job grace period at 60 seconds instead of the default (but see hard shutdown discussion below).
 
+Note that when using the WebJobs SDK, it automatically listens to `%WEBJOBS_SHUTDOWN_FILE%`, and will terminate the process if no functions are running. WHen that happens, `stopping_wait_time`
+is often irrelevant, as it only applies if the process refuses to shut down on its own despite the presence of `%WEBJOBS_SHUTDOWN_FILE%`.
+
 ### Soft vs Hard shutdowns
 
 There are several scenarios that can trigger a WebJobs shutdown. In some cases, it is possible to extend to shut down period indefinitely (soft), while in others it is limited to at most 30 seconds (hard). What determines whether a shutdown is 'hard' is whether the Web App itself needs to restart.
