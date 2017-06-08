@@ -1,3 +1,4 @@
+* [[Understanding the Azure App Service file system]]
 * [[Full stopping a Web App]]
 * [[Creating a slot using Resource Explorer]]
 * [[Understanding site swaps]]
