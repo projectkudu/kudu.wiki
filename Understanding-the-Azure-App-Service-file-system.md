@@ -1,3 +1,5 @@
+See also [this page](https://docs.microsoft.com/en-us/azure/app-service-web/web-sites-available-operating-system-functionality#file-access) with related information.
+
 There are three main types of files that an Azure Web App can deal with
 
 ### Persisted files
