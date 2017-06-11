@@ -38,7 +38,7 @@ Bash scripts are supported as well, on both Windows and Linux:
 
 Note that on Linux, bash scripts *must* have Unix-style (LF) line endings! If you are developing on Windows, make sure to configure your editor properly, as well as [git](https://help.github.com/articles/dealing-with-line-endings/).
 
-## Deploying a specific ASP.NET 4.x project file (i.e. a WAP)
+## Deploying a specific ASP.NET or ASP.NET Core project file
 
 You can specify the path to the project file, relative to the root of your repo. **Note that this is not a path to the solution file (.sln), but to the project file (.csproj/.vbproj)**. The reason for this is that Kudu only builds the minimal dependency tree for this project, and avoids building unrelated projects in the solution that are not needed by the web project.
 
@@ -46,13 +46,6 @@ Here is an example:
 
     [config]
     project = WebProject/WebProject.csproj
-
-## Deploying a specific ASP.NET Core project
-
-For ASP.NET Core apps, specify the path to the folder that contains the project.json, e.g.
-
-    [config]
-    project = MyCoreProjectFolder
 
 ## Deploying a specific folder for a Node, PHP, or ASP.NET site
 
