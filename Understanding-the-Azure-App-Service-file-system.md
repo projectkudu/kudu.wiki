@@ -22,6 +22,8 @@ Unlike Persisted files, these files are not shared among site instances. Also, y
 
 For Free, Shared and Consumption (Functions) sites, there is a 500MB limit for all these locations together (i.e. not per-folder). For Standard and Basic sites, the limit is very high (over 100GB).
 
+Another important note is that the Main site and the scm site do not share temp files. So if you write some files there from your site, you will not see them from Kudu Console (and vice versa). You can make them use the same temp space if you disable separation (via [WEBSITE_DISABLE_SCM_SEPARATION](https://github.com/projectkudu/kudu/wiki/Configurable-settings#use-the-same-process-for-the-user-site-and-the-scm-site)). But note that this is a legacy flag, and its use is not recommended/supported.
+
 
 ### Machine level read-only files
 
