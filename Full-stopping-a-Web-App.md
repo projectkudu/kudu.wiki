@@ -14,6 +14,8 @@ Note that when you hit Restart, both the main and SCM sites get restarted.
 
 It can be useful in rare cases where the SCM site is in a bad state, and you don't even want it to start. e.g. it could be keeping something locked as soon as it starts, and you want to prevent that so you can connect to the site using FTP without anything running (e.g. to delete some files).
 
+Be aware that stopping the scm site disables all Kudu features, all site extensions, as well as msdeploy (e.g. VS deployments).
+
 ### How do you restart it after that?
 
 The simplest way is to just hit Run in the portal, which will cause both sites to run.
