@@ -3,8 +3,15 @@
 The default is CLR 4.0.   
 * **Framework**: up to 4.6  
 The default is .NET Framework 4.6 (currently .NET 4.6.2).
-* ASP.NET Core is also supported either through Kudu or Web Deploy
 * Note that native C++ builds are *not* supported
+
+## .NET Core
+
+The following runtimes are available:
+
+* 1.0.5
+* 1.1.2
+* 2.0.0-preview1-002111-00
 
 ## Node.js (and matching npm)
 
