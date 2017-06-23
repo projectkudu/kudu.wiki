@@ -16,6 +16,7 @@ Sometimes, the issue exists outside of Azure Web Sites. Here are a couple things
 - [[Isolating WebJobs and Deployment script issues]]
 - [[VSTS vs Kudu deployments]]
 - [[Setting up a VSTS account so it can deploy to a Web App]]
+- [[Dealing with locked files during deployment]]
 - [[Reporting WebJobs issues]]
 - [[Troubleshooting PHP errors]]
 - [[Troubleshooting Node errors]]
