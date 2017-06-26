@@ -1,8 +1,7 @@
 ## .NET
 * **CLR**: 2.0, 4.0  
 The default is CLR 4.0.   
-* **Framework**: up to 4.6  
-The default is .NET Framework 4.6 (currently .NET 4.6.2).
+* **.NET Framework**: 4.7
 * Note that native C++ builds are *not* supported
 
 ## .NET Core
