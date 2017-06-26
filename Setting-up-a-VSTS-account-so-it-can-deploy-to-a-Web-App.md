@@ -8,9 +8,9 @@ To do this, go to the Azure Portal, click More Services (image says 'Browse' but
 
 ![image](https://cloud.githubusercontent.com/assets/556238/13531726/d8c9608e-e1dc-11e5-83a0-d35df99cc62b.png)
 
-Now select the relevant Team Services account, and click Link:
+Now select the relevant Team Services account, click Link button at the top, and then the Link button in the other blade:
 
-![image](https://cloud.githubusercontent.com/assets/556238/13531647/7fb69b24-e1dc-11e5-9bf1-c313cfe04cb6.png)
+![image](https://user-images.githubusercontent.com/556238/27550804-dd6e8b6c-5a55-11e7-9a9e-4e22ff21de4a.png)
 
 And you're done! You will now be able to set up continuous deploying to your git repos hosted in VSTS.
 
