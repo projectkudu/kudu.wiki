@@ -40,12 +40,23 @@ This script will copy all of the files from your repository to the wwwroot direc
 
 But to make things easier, you can use the azure-cli tool which will actually generate a deployment script for you that will do exactly the same deployment process as the default one but now you are able to update that script and add (or remove) your own steps.
 
------
+
+# Easily downloading your current deployment script
+
+If you've already deployed at least once without having a custom script, you can download the script that Kudu
+generated for you as a starter. To do this:
+
+- Go to Kudu. e.g. https://{site}.scm.azurewebsites.net/
+- From the Tools menu, choose 'Download deployment script'
+- You'll get a zip file with a .deployment file and a deploy.cmd. Commit them at the root of your repo
+- Modify them for your need
+
+If that doesn't give you the starter script that you want, see the next section to run the generator yourself.
 
 # Custom Deployment Script Generator
 
 
-**With** Microsoft Azure Web Apps you can deploy your website by simply pushing your git repository, this will automatically deploy your website, and if you want to control this deployment flow you can use the custom deployment feature.
+With Microsoft Azure Web Apps you can deploy your website by simply pushing your git repository, this will automatically deploy your website, and if you want to control this deployment flow you can use the custom deployment feature.
 
 To make it easy on us there is a custom deployment script generator tool called kuduscript that will simplify the whole process, basically it will generate a script that has the same logic as the automatic deployment one only now you can change it and also run it locally to test it.
 
