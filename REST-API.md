@@ -226,3 +226,7 @@ Sample of available settings.
     $apiUrl = "https://{sitename}.scm.azurewebsites.net/api/zip/site/wwwroot/"
     $filePath = "C:\Temp\books.zip"
     Invoke-RestMethod -Uri $apiUrl -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)} -UserAgent $userAgent -Method PUT -InFile $filePath -ContentType "multipart/form-data"
+
+## Sample of using REST API with curl
+
+    curl -X PUT -u {user} --data-binary @{deployZipFile} https://{sitename}.scm.azurewebsites.net/api/zip/site/wwwroot/
