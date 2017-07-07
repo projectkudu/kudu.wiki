@@ -25,7 +25,7 @@ Sometimes, the issue exists outside of Azure Web Sites. Here are a couple things
 
 ## Make sure the site itself works
 
-When you run into an issue with a Kudu feature, the first thing to try is to hit the site itself (e.g. http://yoursite.azurewebsites.net/). It it seems completely unreachable, then there is a chance that you're dealing with some kind of WAWS outage, which would also disable the Kudu features. When that happens, please check the [Azure Service Dashboard](http://www.windowsazure.com/en-us/support/service-dashboard/) to see if some outage is mentioned.
+When you run into an issue with a Kudu feature, the first thing to try is to hit the site itself (e.g. http://yoursite.azurewebsites.net/).  If it returns 403 page, then go to portal and check whether site is stopped or certain quota may have exceeded.  If it seems completely unreachable, try access other sites in the same subscription.   If still not, then there is a chance that you're dealing with some kind of WAWS outage, which would also disable the Kudu features. When that happens, please check the [Azure Service Dashboard](http://www.windowsazure.com/en-us/support/service-dashboard/) to see if some outage is mentioned.
 
 ## Try hitting the root of the Kudu service
 
@@ -57,7 +57,7 @@ To do this:
 
 ## Error types
 
-* **403** - You don't have access to this site
+* **403** - This can mean many things; either you don't have access to this site, the site is stopped or the quota is exceeded.
 * **404** - See [[Known issues]]
 * **406** - Your Azure web site may be in stopped state.
 * **409** - There's a deployment in progress.
