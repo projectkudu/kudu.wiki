@@ -242,7 +242,7 @@ There is another setting that can be used as an alternative to the previous one 
 
 ### Limit the scaling of function apps
 
-Set a maximum number of instances that a function app can scale to. It is only honored for a limit of up to 20. **Note that this is not yet fully supported**
+Set a maximum number of instances that a function app can scale to. **Note that this is not yet fully supported**
 
     WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT=7
 
