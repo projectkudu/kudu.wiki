@@ -10,7 +10,7 @@ The following runtimes are available:
 
 * 1.0.5
 * 1.1.2
-* 2.0.0-preview1-002111-00
+* 2.0.0-preview2-25407-01
 
 ## Node.js (and matching npm)
 
