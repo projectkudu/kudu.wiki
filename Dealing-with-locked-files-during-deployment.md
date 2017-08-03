@@ -25,8 +25,6 @@ There are two sites for a given Web App:
 
 Note that if you stop the app from the portal, only the main site stops (see [here](https://github.com/projectkudu/kudu/wiki/Full-stopping-a-Web-App) for details). This is good news, because assuming the files are locked by the main site and not the scm site (often the case), you can stop the site and still deploy via Kudu or msdeploy, since they run on the scm site.
 
-Also note that because WebJobs run under the scm site, stopping the main site will not help if the file being locked comes from a WebJob.
-
 ### For msdeploy, try enabling 'App Offline'
 
 msdeploy support an [App Offline mode](https://stackoverflow.com/questions/1153449/asp-net-2-0-how-to-use-app-offline-htm), which causes it to create a file called `App_Offline.htm` in the web root folder (e.g. wwwroot) during the deployment.
