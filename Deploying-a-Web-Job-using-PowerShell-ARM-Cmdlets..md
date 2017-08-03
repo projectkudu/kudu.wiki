@@ -30,13 +30,13 @@ The script below will allow you to do this.
     $accessToken = Get-KuduApiAuthorisationHeaderValue $resourceGroupName $webAppname
     #Generating header to create and publish the Webjob :
     $Header = @{
-   'Content-Disposition'='attachment; attachment; filename=Copy.zip'
-   'Authorization'=$accessToken
+    'Content-Disposition'='attachment; attachment; filename=Copy.zip'
+    'Authorization'=$accessToken
             }
-   $apiUrl = "https://$webAppName.scm.azurewebsites.net/api/<Webjob-type>/<Webjob-name>"
-   $result = Invoke-RestMethod -Uri $apiUrl -Headers $Header -Method put -InFile "<Complete path of the file>\
-   <filename>.zip" -ContentType 'application/zip' 
-   #NOTE: Update the above script with the parameters highlighted and run in order to push a new Webjob under the specified WebApp.
+    $apiUrl = "https://$webAppName.scm.azurewebsites.net/api/<Webjob-type>/<Webjob-name>"
+    $result = Invoke-RestMethod -Uri $apiUrl -Headers $Header -Method put -InFile "<Complete path of the file>\
+    <filename>.zip" -ContentType 'application/zip' 
+    #NOTE: Update the above script with the parameters highlighted and run in order to push a new Webjob under the specified WebApp.
 
 
 Once the WebJob is published you can use the following commands to list,start/stop or delete the WebJob.
