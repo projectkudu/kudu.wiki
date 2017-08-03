@@ -86,6 +86,9 @@ High level:
 
 This works both when deploying directly from Visual Studio (WebDeploy), or via git. 
 
+### Deploying a WebJob using PowerShell ARM Cmdlets
+There is a script to do this [here.](https://github.com/projectkudu/kudu/wiki/Deploying-a-Web-Job-using-PowerShell-ARM-Cmdlets. "ARM PowerShell WebJob deployment script")
+
 
 ## Graceful Shutdown ##
 
