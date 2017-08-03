@@ -25,18 +25,18 @@ The script below will allow you to do this.
     $publishingCredentials = Get-PublishingProfileCredentials $resourceGroupName $webAppName
     return ("Basic {0}" -f [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(("{0}:{1}" -f 
     $publishingCredentials.Properties.PublishingUserName, $publishingCredentials.Properties.PublishingPassword))))
-   }
+    }
 
-   $accessToken = Get-KuduApiAuthorisationHeaderValue $resourceGroupName $webAppname
+    $accessToken = Get-KuduApiAuthorisationHeaderValue $resourceGroupName $webAppname
 
-   #Generating header to create and publish the Webjob :
-   $Header = @{
-  'Content-Disposition'='attachment; attachment; filename=Copy.zip'
-  'Authorization'=$accessToken
+    #Generating header to create and publish the Webjob :
+    $Header = @{
+   'Content-Disposition'='attachment; attachment; filename=Copy.zip'
+   'Authorization'=$accessToken
             }
    $apiUrl = "https://$webAppName.scm.azurewebsites.net/api/<Webjob-type>/<Webjob-name>"
-  $result = Invoke-RestMethod -Uri $apiUrl -Headers $Header -Method put -InFile "<Complete path of the file>\
-  <filename>.zip" -ContentType 'application/zip' 
+   $result = Invoke-RestMethod -Uri $apiUrl -Headers $Header -Method put -InFile "<Complete path of the file>\
+   <filename>.zip" -ContentType 'application/zip' 
    #NOTE: Update the above script with the parameters highlighted and run in order to push a new Webjob under the specified WebApp.
 
 
