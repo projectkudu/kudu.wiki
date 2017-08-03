@@ -28,7 +28,6 @@ The script below will allow you to do this.
     }
 
     $accessToken = Get-KuduApiAuthorisationHeaderValue $resourceGroupName $webAppname
-
     #Generating header to create and publish the Webjob :
     $Header = @{
    'Content-Disposition'='attachment; attachment; filename=Copy.zip'
