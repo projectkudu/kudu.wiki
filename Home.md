@@ -44,7 +44,7 @@ See the [[Version history]] page for details.
 * [[REST API]]
 * [[Enabling continuous deployment from Github, Codeplex and Bitbucket|Continuous deployment]]
 * [[File structure on Azure]]
-* [[Azure Runtime Environment]]
+* [[Azure Runtime Environment]] and [[File system|Understanding the Azure App Service file system]]
 * [[Azure Web App sandbox]]
 * [[Understanding deployment credentials|Deployment credentials]]
 * [[How Kudu deploys sites|Deployment]]
