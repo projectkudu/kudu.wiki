@@ -100,6 +100,8 @@ The graceful shutdown feature works slightly different for continuous and trigge
 
 When a shutdown request is detected a file will be created in the path: ```%WEBJOBS_SHUTDOWN_FILE%``` (environment variable which can be obtained by the job's process).
 
+It is then the WebJobs process's responsibility to detect the presence of this file and initiate shutdown. Note that when using the WebJobs **SDK**, that part is done automatically, so you don't need to worry about this file.
+
 Then there is a default period of **5** seconds waiting for the job process to shutdown before getting killed.
 
 ### Triggered ###
