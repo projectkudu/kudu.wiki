@@ -242,9 +242,7 @@ There is another setting that can be used as an alternative to the previous one 
 
 ### Limit the scaling of function apps
 
-Set a maximum number of instances that a function app can scale to. **Note that this is not yet fully supported**
-
-    WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT=7
+See the WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT setting detailed [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Configuration-Settings) in the Functions wiki.
 
 ### Automatically run funcpack on Function App git deployments
 
