@@ -152,7 +152,7 @@ To diagnose this kind of issues, look at the generated applicationhost.config (s
 
 Here, the transform does exactly what you ask it to, and therefore the generated applicationhost.config looks exactly the way you intended.
 
-However, that applicationhost.config does not work as you expect, possibly due to misunderstanding of the application.config schema.
+However, that applicationhost.config does not work as you expect, possibly due to misunderstanding of the applicationhost.config schema or semantic.
 
 It's important to note that **these issues have nothing to do with XDT transforms**. They  are pure applicationhost.config issues, much like you'd see on your local IIS.  
 
