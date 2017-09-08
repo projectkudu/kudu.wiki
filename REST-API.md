@@ -79,7 +79,7 @@ The VFS API is based on <https://github.com/c9/vfs-http-adapter>. Paths with tra
           needFileUpdate: true // optional, whether to run git checkout (good to skip checkout big repo) 
         }
 
-      - Add a deployment status to history
+      - Add a deployment status to history. This just creates a deployment item, but does not actually do any deployment.
         {id} is required.
         payload (required):
         {
