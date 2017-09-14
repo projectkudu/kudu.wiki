@@ -25,7 +25,7 @@ You are done here if you had run [KuduDevSetup.cmd](https://github.com/projectku
 * Install [ASP.NET WebPages 1.0](http://www.microsoft.com/en-us/download/details.aspx?id=15979).
 * Install F#. This can be done during a Visual Studio install or from within Visual Studio, or you can install it directly from [here](https://www.microsoft.com/en-us/download/details.aspx?id=48179).
 * Open your %WINDIR%\System32\inetsrv\config\applicationHost.config and look for `<applicationPoolDefaults>`. Under `<processModel>`, make sure you don't have `setProfileEnvironment="false"`. If you do, set it to true (or remove the attribute if you are running the latest Windows 8.1).
-* Unzip [this file](https://dl.dropboxusercontent.com/content_link/8BD6uE2tQ7FQs7ZAadTYugrkUY5aXb7HsMh0JAC08iz0lY46t5iMi50fniBceOYp/file?dl=1) and copy the contents into your `\Program Files (x86)\MSBuild\Microsoft\VisualStudio`. This brings in various files from older VS versions that you may not have installed.
+* Unzip [this file](https://www.dropbox.com/s/69fmhaai8pbk3ww/Kudu_Progx86_Msbuild_Microsoft_VisualStudio.zip?_download_id=7197179630581643280074688252250765505493753073268277526454639605&dl=1) and copy the contents into your `\Program Files (x86)\MSBuild\Microsoft\VisualStudio`. This brings in various files from older VS versions that you may not have installed.
 * Install the [URL rewrite module for IIS](http://www.iis.net/download/URLRewrite).
 * Install [IISNode](https://github.com/Azure/iisnode/releases/download/v0.2.11/iisnode-full-v0.2.11-x64.msi)
 * Pretend to have the 32 bit version of Node to fool the version detection logic:
