@@ -20,12 +20,12 @@ To get the full list of supported Node and npm:
 * Click on 'Runtime versions' under API 
 
 ## PHP
-* 5.4
 * 5.5
 * 5.6
 * 7.0
+* 7.1
 
-The default is PHP 5.4. 
+The default is PHP 5.6.
 
 ## Python
 * 2.7
