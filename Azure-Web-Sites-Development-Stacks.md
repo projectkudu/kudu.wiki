@@ -34,7 +34,7 @@ The default is PHP 5.4.
 ## Java
 * 1.7.0_51
 
-## Typescript
+## TypeScript
 * 1.8.0
 * 2.0.0
 * 2.1.0
