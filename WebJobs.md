@@ -87,8 +87,7 @@ High level:
 This works both when deploying directly from Visual Studio (WebDeploy), or via git. 
 
 ### Deploying a WebJob using PowerShell ARM Cmdlets
-There is a script to do this [here.](https://github.com/projectkudu/kudu/wiki/Deploying-a-WebJob-using-PowerShell-ARM-Cmdlets. "ARM PowerShell WebJob deployment script")
-
+The powershell Azure RM cmdlets can be used to deploy a WebJob.  See the [example script here](Deploying-a-WebJob-using-PowerShell-ARM-Cmdlets).
 
 ## Graceful Shutdown ##
 
@@ -110,7 +109,7 @@ When a shutdown request is detected there is a **30** seconds default waiting pe
 
 ### Changing the shutdown wait time
 
-You can change the grace period of a job by specifying it (in seconds) in the [settings.job](#settingsjobs-reference) file where the name of the setting is **stopping_wait_time** like so:
+You can change the grace period of a job by specifying it (in seconds) in the [settings.job](#settingsjob-reference) file where the name of the setting is **stopping_wait_time** like so:
 
 ```{ "stopping_wait_time": 60 }```
 
@@ -147,13 +146,13 @@ There are 2 options for where the WebJob is running from (what is the working di
 
 By default the first option is used (`in place = false`) other than for `.js` node.js scripts (`in place = true`).
 
-You can explicitly configure this setting in your [settings.job](#settingsjobs-reference). e.g.
+You can explicitly configure this setting in your [settings.job](#settingsjob-reference). e.g.
 
     { "is_in_place": true/false }
 
 ## Scheduling a triggered WebJob ##
 
-To schedule a triggered WebJob you need to add a **schedule** property to the [settings.job](#settingsjobs-reference) file.
+To schedule a triggered WebJob you need to add a **schedule** property to the [settings.job](#settingsjob-reference) file.
 The value of the **schedule** is [cron expression](https://code.google.com/p/ncrontab/wiki/CrontabExpression) that has **6** fields to represent the schedule: `{second} {minute} {hour} {day} {month} {day of the week}`.
 
 Each field can have a specific value (1), a range (1-10), a set of values (1,2,3), all values (*), an interval value (*/2 == 0,2,4,6,...) or a mix of these (1,5-10).
