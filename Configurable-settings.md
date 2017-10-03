@@ -7,7 +7,7 @@ Note that in addition to using App Settings, you can specify those settings in y
 
 ### Adding flags to the msbuild command line
 
-Use this flag to add things at the end of t10 minhe msbuild command line, such that it overrides any previous parts of the default command line.
+Use this flag to add things at the end of the msbuild command line, such that it overrides any previous parts of the default command line.
 
 e.g. to choose the Debug build configuration (default is Release) and apply a chained config transform, you could have:
 
