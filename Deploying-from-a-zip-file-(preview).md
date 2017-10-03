@@ -6,7 +6,7 @@ To deploy the content of a zip file to your site, `POST` the zip to `/api/zipdep
 Add `?isAsync=true` to the URL to deploy asynchronously. You will receive a response as soon as the zip file is uploaded with a `Location` header pointing to the pollable deployment status URL.
 
 #### Comparison with zip API
-Kudu's [zip API](https://github.com/projectkudu/kudu/wiki/REST-API#zip) is an effective way to moving multiple files to your site, but `zipdeploy` is preferable for site deployments for a number of reasons:
+Kudu's [zip API](https://github.com/projectkudu/kudu/wiki/REST-API#zip) is an effective way to move multiple files to your site, but `zipdeploy` is preferable for site deployments for a number of reasons:
 * **Deletion of files no longer in the build**: When a new build is deployed with `zipdeploy`, files and directories that were created by the previous deployment but are no longer present in the build will be deleted. Files and directories created in the site at runtime and not by the deployment will be preserved.
 * **Efficient file copy**: Files will only be copied if their timestamps don't match what is already deployed. Generating a zip using a build process that caches outputs can result in faster deployments.
 * **Logging, status tracking and history**: `zipdeploy` generates live status, deployment logs and recorded history in Kudu's [deployment API](https://github.com/projectkudu/kudu/wiki/REST-API#deployment). However, zip deployments cannot be redeployed.
