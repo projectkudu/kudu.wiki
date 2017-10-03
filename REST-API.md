@@ -50,7 +50,7 @@ The VFS API is based on <https://github.com/c9/vfs-http-adapter>. Paths with tra
     Delete the file at path.
 
 ## Zip
-   The Zip API allows downloading folders as zip files, or expanding zip files into folders.
+   The Zip API allows downloading folders as zip files, or expanding zip files into folders. Not recommended for deployments, see [Zip Deployment](https://github.com/projectkudu/kudu/wiki/REST-API#zip-deployment-preview).
 
     GET /api/zip/{path}/
     Zip up and download the specified folder. The zip doesn't include the top folder itself. Make sure you include
@@ -59,6 +59,15 @@ The VFS API is based on <https://github.com/c9/vfs-http-adapter>. Paths with tra
     PUT /api/zip/{path}/
     Upload a zip file which gets expanded into the specified folder. Existing files are not deleted
     unless they need to be overwritten by files in the zip. The path can be nested (e.g. `folder1/folder2`), and needs to exist.
+
+## Zip Deployment (preview)
+See [[Deploying from a zip file (preview)]] for details.
+
+    POST /api/zipdeploy
+    Deploy from zip.
+
+    POST /api/zipdeploy?isAsync=true
+    Deploy from zip asynchronously. The Location header of the response will contain a link to a pollable deployment status.
 
 ## Deployment
 
