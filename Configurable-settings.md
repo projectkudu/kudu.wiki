@@ -29,6 +29,16 @@ e.g. to force your repo to be treated as a plain web site (no build), you can us
  
     SCM_SCRIPT_GENERATOR_ARGS=--basic -p FolderToDeploy
 
+### Enable/disable build actions (preview)
+
+Depending on the type of site you are deploying and the deployment method you are using, Kudu will executes build steps on your site during deployment, such as `npm install` or `dotnet build`/`dotnet publish`. To disable this, such as when performing deployment of an already-built site, set:
+
+    SCM_DO_BUILD_DURING_DEPLOYMENT=false
+
+This provides the same behavior as the `SCM_SCRIPT_GENERATOR_ARGS=--basic` example above.
+
+The default for [zip deployments](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file-(preview)) is `false`, and for all other deployment methods is `true`.
+
 ### Take over the whole deployment script
 
 See [[Customizing deployments]] for details. e.g.
