@@ -1,3 +1,5 @@
+**Note: this feature in in preview and may change**
+
 To deploy the content of a zip file to your site, `POST` the zip to `/api/zipdeploy`.
 
 Using curl:
