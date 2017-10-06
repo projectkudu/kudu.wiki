@@ -37,7 +37,7 @@ Depending on the type of site you are deploying and the deployment method you ar
 
 This provides the same behavior as the `SCM_SCRIPT_GENERATOR_ARGS=--basic` example above.
 
-The default for [zip deployments](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file-(preview)) is `false`, and for all other deployment methods is `true`.
+The default for [zip deployments](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file) is `false`, and for all other deployment methods is `true`.
 
 ### Take over the whole deployment script
 
