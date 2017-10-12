@@ -1,4 +1,4 @@
-**Note: this feature is in preview and may change. It is not yet deployed on App Service on Linux.**
+**Note: this feature is in preview and may change. It is not yet available on App Service on Linux.**
 
 To deploy the content of a zip file to your site, `POST` the zip to `/api/zipdeploy`.
 
