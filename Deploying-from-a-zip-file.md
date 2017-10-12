@@ -1,4 +1,4 @@
-**Note: this feature is in preview and may change**
+**Note: this feature is in preview and may change. It is not yet deployed on App Service on Linux.**
 
 To deploy the content of a zip file to your site, `POST` the zip to `/api/zipdeploy`.
 
@@ -14,12 +14,13 @@ curl -X POST -u <user> --data-binary @<zipfile> https://{sitename}.scm.azurewebs
 Add `?isAsync=true` to the URL to deploy asynchronously. You will receive a response as soon as the zip file is uploaded with a `Location` header pointing to the pollable deployment status URL.
 
 #### Comparison with zip API
-Kudu's [zip API](https://github.com/projectkudu/kudu/wiki/REST-API#zip) is an effective way to move multiple files to your site, but `zipdeploy` is preferable for site deployments for a number of reasons:
+Kudu's [zip API](https://github.com/projectkudu/kudu/wiki/REST-API#zip) is an effective way to move multiple files to your site, but `zipdeploy` is preferable for deployments for a number of reasons:
 * **Deletion of files no longer in the build**: When a new build is deployed with `zipdeploy`, files and directories that were created by the previous deployment but are no longer present in the build will be deleted. Files and directories created in the site at runtime and not by the deployment will be preserved.
 * **Efficient file copy**: Files will only be copied if their timestamps don't match what is already deployed. Generating a zip using a build process that caches outputs can result in faster deployments.
+* **Function trigger sync**: If you are running Functions on a Consumption plan, modifying their triggers requires a synchronization process that doesn't occur when using the zip API or other file-based deployment methods like FTP. Zipdeploy will perform this synchronization for you.
 * **Logging, status tracking and history**: `zipdeploy` generates live status, deployment logs and recorded history in Kudu's [deployment API](https://github.com/projectkudu/kudu/wiki/REST-API#deployment). However, zip deployments cannot be redeployed.
 * **Async support**: By adding `?isAsync=true` to the URL, the deployment will run asynchronously. The `Location` header of the response will contain the deployment URL that can be polled for deployment status. [Webhooks](https://github.com/projectkudu/kudu/wiki/Web-hooks) can be used for fully asynchronous notification of completion.
 * **Customizable deployment**: [Deployment-related settings](https://github.com/projectkudu/kudu/wiki/Configurable-settings#repository-and-deployment-related-settings) will be respected, including app settings and values in a [.deployment file](https://github.com/projectkudu/kudu/wiki/Customizing-deployments#deployment-file).
 * **Build support**: By default, `zipdeploy` assumes that the zip contains a ready-to-run site, but Kudu's built-in build process can be re-enabled via the [`SCM_DO_BUILD_DURING_DEPLOYMENT` deployment setting](https://github.com/projectkudu/kudu/wiki/Configurable-settings#enabledisable-build-actions-preview).
 * **Safe deployment**: `zipdeploy` engages Kudu's deployment locks, preventing multiple simultaneous deployments from clobbering your site.
-* **Auto Swap support**: A zip deployment will trigger an [Auto Swap](https://docs.microsoft.com/en-us/azure/app-service/web-sites-staged-publishing#Auto-Swap) if your site is configured for it.
+* **Auto Swap and container restart support**: A zip deployment will trigger an [Auto Swap](https://docs.microsoft.com/en-us/azure/app-service/web-sites-staged-publishing#Auto-Swap) if your site is configured for it. On App Service on Linux, zip deployment will trigger a restart of the app container.
