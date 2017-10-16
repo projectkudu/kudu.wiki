@@ -29,7 +29,7 @@ e.g. to force your repo to be treated as a plain web site (no build), you can us
  
     SCM_SCRIPT_GENERATOR_ARGS=--basic -p FolderToDeploy
 
-### Enable/disable build actions (preview)
+### Enable/disable build actions
 
 Depending on the type of site you are deploying and the deployment method you are using, Kudu will executes build steps on your site during deployment, such as `npm install` or `dotnet build`/`dotnet publish`. To disable this, such as when performing deployment of an already-built site, set:
 
