@@ -189,6 +189,12 @@ By default, even on dedicated, the timeout is 20 minutes. But you can increase i
 
 Note that this is not needed if you are also using the Always On feature.
 
+### Disable the placeholder site optimization on Consumption Function Apps
+
+It's an optimization that improves the cold start. In case it causes problems, it can be disabled:
+
+    WEBSITE_USE_PLACEHOLDER=0
+
 ### Diagnostics related settings
 
 The name (or relative path to the LogDirectory) of the file where internal errors are logged, for troubleshooting the listener:
