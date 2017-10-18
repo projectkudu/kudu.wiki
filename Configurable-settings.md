@@ -87,6 +87,12 @@ By default, kudu starts deployment as soon as git repository is updated. You can
 
     SCM_MAX_RANDOM_START_DELAY=100
 
+### Automatically run funcpack on Function App git deployments
+
+[funcpack](https://github.com/Azure/azure-functions-pack) runs WebPack, turning large npm trees into single files, which can improve cold start greatly.
+
+    SCM_USE_FUNCPACK=1
+
 ## Diagnostic related settings
 
 ### Changing the trace level
@@ -108,6 +114,19 @@ Note that on Azure, there is a general idle request timeout that will cause clie
 When using the log streaming feature, by default it times out after 30 minutes of inactivity. To change it to 15 minutes (unit is seconds):
 
     SCM_LOGSTREAM_TIMEOUT=900
+
+## Other Kudu settings
+
+### Site Extensions gallery feed url
+
+Each site gets the site extensions feed from a configurable Url. If it is not set, the behavior is equivalent to
+
+    SCM_SITEEXTENSIONS_FEED_URL=http://www.siteextensions.net/api/v2/
+
+To use NuGet.org, set it to:
+
+    SCM_SITEEXTENSIONS_FEED_URL=https://www.nuget.org/api/v2/
+
 
 ## Runtime settings
 
@@ -260,18 +279,7 @@ There is another setting that can be used as an alternative to the previous one 
 
 See the WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT setting detailed [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Configuration-Settings) in the Functions wiki.
 
-### Automatically run funcpack on Function App git deployments
 
-[funcpack](https://github.com/Azure/azure-functions-pack) runs WebPack, turning large npm trees into single files, which can improve cold start greatly.
+## Linux on App Service settings
 
-    SCM_USE_FUNCPACK=1
-
-### Site Extensions gallery feed url
-
-Each site gets the site extensions feed from a configurable Url. If it is not set, the behavior is equivalent to
-
-    SCM_SITEEXTENSIONS_FEED_URL=http://www.siteextensions.net/api/v2/
-
-To use NuGet.org, set it to:
-
-    SCM_SITEEXTENSIONS_FEED_URL=https://www.nuget.org/api/v2/
+See https://docs.microsoft.com/en-us/azure/app-service/containers/app-service-linux-faq for details on `WEBSITES_ENABLE_APP_SERVICE_STORAGE`, `WEBSITES_CONTAINER_START_TIME_LIMIT`, `WEBSITES_PORT` and other settings.
