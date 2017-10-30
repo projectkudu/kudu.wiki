@@ -33,6 +33,20 @@ Why does this help? Because both ASP.NET and ASP.NET Core know how to listen for
 
 The downside of course is that your site is unavailable during the deployment. This can be avoided by relying on a Staging slot instead of deploying straight to Production.
 
+If you have enabled App Offline and you're still seeing issues with files in use, there are two main possibilities:
+
+1. The first is that the runtime is completely failing to detect App_Offline.htm
+2. The second is that the runtime detects it, but it takes a while to kick in, and msdeploy is not waiting long enough for file locks to get releases
+
+To identify which of the two it is, do the following:
+
+- Go to [Kudu Console](https://github.com/projectkudu/kudu/wiki/Kudu-console)
+- Verify that the file at stake is indeed locked by trying to delete it. This should fail
+- Now manually create App_Offline.htm from Kudu, by running `touch App_Offline.htm` from `d:\home\site\wwwroot`
+- Then wait for a while, and see whether the file is eventually released (case #2), or is locked forever (case #1).
+
+If it's case #1, report it on the forums/GitHub/SO. If it's case #2, try adding `-retryAttempts:10 -retryInterval:6000` to the msdeploy command line. This tells msdeploy to make 10 attempts, waiting 6 seconds between each.
+
 ### For msdeploy, there is another option to rename locked files
 
 You can set this Azure App Setting on your app:
