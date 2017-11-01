@@ -376,6 +376,10 @@ Add a rule that returns a 403 if a certain http header is present
 
 ### Redirect http traffic to https
 
+**Update (11/1/2017)**: there is now a new `httpsOnly` flag on the site object that you can set to true to achieve this in a much easier way. You can use ARM, PowerShell, or Resource Explorer to set it,
+
+*Original sample for historical purpose*
+
 This redirects all http traffic to https. It also makes sure that the site warmup request gets through, which makes things work correctly in site swap and Always On scenarios.
 
 ```xml
