@@ -85,9 +85,9 @@ Or for deploying a node website:
 Any of these commands will generate the files required to deploy your site, mainly:
 
 > * .deployment - Contains the command to run for deploying your site.
-> * deploy.cmd - Contains the deployment script.
+> * deploy.cmd - Contains the deployment script (or deploy.sh if running on Mac/Linux)
 
-Now you can edit the deploy.cmd file and add your custom steps.
+Now you can edit the deploy.cmd/deploy.sh file and add your custom steps.
 
 Looking at the file you'll notice that it may look a bit complicated at first but actually most of the code there is to make sure the script can run locally so the place to look for the deployment logic is here:
 
