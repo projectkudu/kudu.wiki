@@ -42,6 +42,7 @@ We use the following logic to decide which file is the script to run within the 
 * **WEBJOBS_STOPPED** - Set this setting to **1** to disable running any job (will also stop all currently running jobs).
 * **WEBJOBS_DISABLE_SCHEDULE** - Set this to 1 to turn off all scheduled triggering. Unlike with `WEBJOBS_STOPPED`, WebJobs can still be manually invoked.
 * **WEBJOBS_ROOT_PATH** - Location of webjob files, you can specify an absolute path, or otherwise the value will be combined with the default root path: `D:/home/site/wwwroot/` + `WEBJOBS_ROOT_PATH(relative)`
+* **WEBJOBS_LOG_TRIGGERED_JOBS_TO_APP_LOGS** - If set to `true`, output from triggered WebJobs get sent to the Application Logs pipeline (which supports file system, blobs and tables)
 
 ## Environment Settings ##
 
@@ -59,7 +60,7 @@ For **continuous** WebJobs - Console.Out and Console.Error are routed to the "ap
 
 Also the first 100 lines in each invocation will also go to the WebJob log file (to ease debugging pain when the WebJob fails at startup) accessible using the Azure portal (but also saved on your site's file system at data/jobs/continuous/jobName).
 
-For **triggered** WebJobs - Console.Out/Console.Error are routed to the WebJobs specific run log file also accessible using the Azure portal and stored at data/jobs/triggered/jobName/runId.
+For **triggered** WebJobs - Console.Out/Console.Error are routed to the WebJobs specific run log file also accessible using the Azure portal and stored at data/jobs/triggered/jobName/runId. To have them also get routed to "application logs", set the `WEBJOBS_LOG_TRIGGERED_JOBS_TO_APP_LOGS` to `true`.
 
 Console.Out is treated (marked) as INFO and Console.Error as ERROR.
 
