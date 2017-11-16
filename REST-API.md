@@ -60,7 +60,7 @@ The VFS API is based on <https://github.com/c9/vfs-http-adapter>. Paths with tra
     Upload a zip file which gets expanded into the specified folder. Existing files are not deleted
     unless they need to be overwritten by files in the zip. The path can be nested (e.g. `folder1/folder2`), and needs to exist.
 
-## Zip Deployment (preview)
+## Zip Deployment
 See [[Deploying from a zip file]] for details.
 
     POST /api/zipdeploy
