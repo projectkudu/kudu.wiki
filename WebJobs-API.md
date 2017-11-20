@@ -305,6 +305,11 @@ The `status` can take the following values:
 - Running
 - PendingRestart
 - Stopped
+- Aborted
+- Abandoned
+- Success
+- Failure
+
 
 ### Upload a continuous job as zip ###
 
