@@ -20,6 +20,7 @@ Sometimes, the issue exists outside of Azure Web Sites. Here are a couple things
 - [[Reporting WebJobs issues]]
 - [[Troubleshooting PHP errors]]
 - [[Troubleshooting Node errors]]
+- [[Troubleshooting .NET Core errors]]
 
 # Kudu and Azure Web Site specific investigation
 
