@@ -376,7 +376,7 @@ Add a rule that returns a 403 if a certain http header is present
 
 ### Redirect http traffic to https
 
-**Update (11/1/2017)**: there is now a new `httpsOnly` flag on the site object that you can set to true to achieve this in a much easier way. You can use ARM, PowerShell, or Resource Explorer to set it,
+**Update (11/1/2017)**: there is now a new `httpsOnly` flag on the site object that you can set to true to achieve this in a much easier way. You can use ARM, PowerShell, or Resource Explorer to set it. There is also UI for it in the Azure Portal.
 
 *Original sample for historical purpose*
 
