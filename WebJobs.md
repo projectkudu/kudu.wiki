@@ -127,6 +127,7 @@ Hard shutdowns:
 
 - The Web App is restarted
 - The VM the Web App lives on needs to be upgraded, and the Web App needs to be moved to a different VM
+- The App Service Plan's instance count was reduced and some VMs need to be removed
 
 Soft shutdowns:
 
