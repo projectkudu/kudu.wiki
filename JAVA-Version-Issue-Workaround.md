@@ -44,7 +44,7 @@ The suggested migitation is as follows:
     <httpPlatform processPath="%programfiles(x86)%\apache-tomcat-8.0.23\bin\startup.bat" requestTimeout="00:04:00" startupTimeLimit="60" startupRetryCount="3" stdoutLogEnabled="true">
         <environmentVariables>
             <environmentVariable name="CATALINA_OPTS" value="-Xms1024m -Xmx1024m -Dport.http=%HTTP_PLATFORM_PORT% -Dsite.logdir=d:/home/LogFiles/"  />
-           <environmentVariable name="JRE_HOME " value=d:\Program Files\Java\jdk1.8.0_73  />
+           <environmentVariable name="JRE_HOME" value=d:\Program Files\Java\jdk1.8.0_73  />
         </environmentVariables>
       </httpPlatform>
   </system.webServer>
