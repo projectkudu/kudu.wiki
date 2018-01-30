@@ -1,7 +1,6 @@
 Microsoft has identified an ongoing issue that is affecting Java applications that are running on Azure App Service. 
 The symptoms are that visits to these application will return a 500 Server and the Java.exe process will not start.
-In addition you will see an issue if you try and change the Java Version via the Application Settings blade in the Azure Portal. 
-You will see an error like this:
+In addition you will see an issue if you try and change the Java Version via the Application Settings blade in the Azure Portal. You will see an error like this:
 
 ```javascript
  {
@@ -24,13 +23,13 @@ You will see an error like this:
 
 There is a mitigation that will allow your Java Sites to start but does not mitigate the issue with App Settings updates.
 
-The Microsoft engineers have investigated and this issue is occurring because the Java environment variables (JAVA_HOME OR JRE_HOME) are pointing to an incorrect version. 
+The Microsoft engineers have investigated and this issue is occurring because the Java environment variables (`JAVA_HOME` OR `JRE_HOME`) are pointing to an incorrect version. 
 
 The suggested migitation is as follows. 
 
 1. Switch off the Java version in the application settings. 
-2. Remove the JRE_HOME or JAVA_HOME application settings variables if any are specified.
-3. Create a web.config with a JRE_HOME environment variable pointing to the required Java version. Please ensure you don’t use any environment variables like %programfiles%/java/bin/jdk…..
+2. Remove the `JRE_HOME` or `JAVA_HOME` application settings variables if any are specified.
+3. Create a web.config with a `JRE_HOME` environment variable pointing to the required Java version. Please ensure you don’t use any environment variables like `%programfiles%/java/bin/jdk…`.
 4. Stop and start the application again.
 5. Please see below a sample web.config, please adjust the JRE path to the required Java version.
 
