@@ -25,7 +25,7 @@ There is a mitigation that will allow your Java Sites to start but does not miti
 
 The Microsoft engineers have investigated and this issue is occurring because the Java environment variables (`JAVA_HOME` OR `JRE_HOME`) are pointing to an incorrect version. 
 
-The suggested migitation is as follows. 
+The suggested migitation is as follows:
 
 1. Switch off the Java version in the application settings. 
 2. Remove the `JRE_HOME` or `JAVA_HOME` application settings variables if any are specified.
@@ -45,7 +45,6 @@ The suggested migitation is as follows.
         <environmentVariables>
             <environmentVariable name="CATALINA_OPTS" value="-Xms1024m -Xmx1024m -Dport.http=%HTTP_PLATFORM_PORT% -Dsite.logdir=d:/home/LogFiles/"  />
            <environmentVariable name="JRE_HOME " value=d:\Program Files\Java\jdk1.8.0_73  />
- 
         </environmentVariables>
       </httpPlatform>
   </system.webServer>
