@@ -1,3 +1,5 @@
+**Note:** Once the patch for this issue has been released, it's it's important that you revert this workaround so you don't have a hard-coded path to a version remaining. That might break in the future.
+
 Microsoft has identified an ongoing issue that is affecting Java applications that are running on Azure App Service. 
 The symptoms are that visits to these application will return a 500 Server and the Java.exe process will not start.
 In addition you will see an issue if you try and change the Java Version via the Application Settings blade in the Azure Portal. You will see an error like this:
