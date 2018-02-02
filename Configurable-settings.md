@@ -267,6 +267,8 @@ Please be aware that turning off separation is considered to be a legacy mode th
 
 ### Disable the generation of bindings in applicationhost.config
 
+**Important: if using the following two settings, make sure to set them equally on all slots**
+
 This can be useful in some scenarios where they can get out of sync.  This is also useful to workaround post-swap site slot restart.
 
     WEBSITE_SKIP_ALL_BINDINGS_IN_APPHOST_CONFIG=1
