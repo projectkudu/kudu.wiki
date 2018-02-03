@@ -1,4 +1,4 @@
-**Note:** The below mitigation is for an issue that has now been resolved. If you applied these mitigation steps to your site, please revert the workaround soon so you don't continue to have a hard-coded path to a Java version remaining. That might break in the future.
+**Note:** The below mitigation is for an issue that has now been **resolved**. If you applied these mitigation steps to your site, please revert the workaround soon so you don't continue to have a hard-coded path to a Java version remaining. That might break in the future.
 
 Microsoft has identified an ongoing issue that is affecting Java applications that are running on Azure App Service. 
 The symptoms are that visits to these application will return a 500 Server and the Java.exe process will not start.
