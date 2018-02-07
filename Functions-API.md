@@ -1,3 +1,4 @@
+Note: this document shows how the APIs are called via ARM. If calling them directly on the Kudu endpoint (i.e. `/api/functions/...`), the payload should only include what is shown *inside* the `properties` block below.
 
 ### Getting a function
 
