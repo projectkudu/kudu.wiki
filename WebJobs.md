@@ -3,7 +3,7 @@ Ability to run a script (called job) in 2 different ways:
 1. Trigger - run the job every time an API is called or a schedule is reached.
 2. Continuous - make sure the job is always running (job should have a while loop but when it goes down we bring it back up).
 
-Jobs are deployed by copying them to the right place in the file-system (or using a designated API which will do the same).
+Jobs are deployed by copying them to the right place in the file-system (or using a designated API which will do the same). These Jobs will run under the worker process of the SCM\Kudu Web Site and not the main site. 
 
 To deploy a triggered job copy your binaries to:
 ```d:\home\site\wwwroot\app_data\jobs\triggered\{job name}```
