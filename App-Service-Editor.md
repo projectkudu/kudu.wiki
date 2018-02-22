@@ -2,7 +2,7 @@ App Service Editor, formerly known as *Visual Studio Online (Monaco)*, is a web-
 
 To learn more about the features of App Service Editor, see the video series [Visual Studio Online "Monaco"](https://channel9.msdn.com/Series/Visual-Studio-Online-Monaco). 
 
-##Continuous Deployment
+## Continuous Deployment
 
 When you have the App Service Continuous Deployment feature enabled, you should be careful when editing your site code in App Service Editor. Any changes that you make will be reflected in the running site, but any future deployments will overwrite your changes. If you are editing an app with Continuous Deployment enabled, you'll see a warning in App Service Editor. 
 
