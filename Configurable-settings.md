@@ -175,6 +175,16 @@ Directory metadata caching: will not cache content of the files, only the direct
 
     WEBSITE_DYNAMIC_CACHE=2
 
+### Enabling the new http scaling mode
+
+    WEBSITE_HTTPSCALEV2_ENABLED=1
+
+### Using Run-From-Zip feature
+
+https://github.com/Azure/app-service-announcements/issues/84
+
+    WEBSITE_USE_ZIP=https://davidebbostorage.blob.core.windows.net/content/SampleCoreMVCApp.zip?st=2018-02-13T09%3A48%3A00Z&se=2044-06-14T09%3A48%3A00Z&sp=rl&sv=2017-04-17&sr=b&sig=bNrVrEFzRHQB17GFJ7boEanetyJ9DGwBSV8OM3Mdh%2FM%3D
+
 ### Disable the use of private site extensions
 
     WEBSITE_PRIVATE_EXTENSIONS=0
