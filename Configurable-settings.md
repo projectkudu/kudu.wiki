@@ -287,8 +287,6 @@ There is another setting that can be used as an alternative to the previous one 
 
     WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG=1
 
-Update (1/2018): `WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG` is now on by default on all sites.
-
 ### Limit the scaling of function apps
 
 See the WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT setting detailed [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Configuration-Settings) in the Functions wiki.
