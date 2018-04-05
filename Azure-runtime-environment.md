@@ -23,6 +23,7 @@ The following are 'fake' Environment Variables that don't exist if you enumerate
 - `WEBSITE_COUNTERS_CLR` - Returns a JSON object containing CLR counters.
 - `WEBSITE_COUNTERS_ALL` - Returns a JSON object containing the combination of the other three.
 
+[[Perf Counters exposed as environment variables]]
 
 ### WebJobs Environment Variables
 
