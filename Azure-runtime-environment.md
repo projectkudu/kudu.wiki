@@ -16,14 +16,7 @@ Azure Web Apps sets some environment variables with information about your Web A
 
 ### Environment Variables used to get perf counters
 
-The following are 'fake' Environment Variables that don't exist if you enumerate them, but return their value if you look them up individually. The value is dynamic and can change on every lookup.
-
-- `WEBSITE_COUNTERS_ASPNET` - Returns a JSON object containing the ASP.NET perf counters.
-- `WEBSITE_COUNTERS_APP` - Returns a JSON object containing sandbox counters.
-- `WEBSITE_COUNTERS_CLR` - Returns a JSON object containing CLR counters.
-- `WEBSITE_COUNTERS_ALL` - Returns a JSON object containing the combination of the other three.
-
-[[Perf Counters exposed as environment variables]]
+See [[Perf Counters exposed as environment variables]] for details.
 
 ### WebJobs Environment Variables
 
