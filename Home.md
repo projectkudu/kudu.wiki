@@ -38,6 +38,7 @@ See the [[Version history]] page for details.
 * [[Deploying inplace and without repository]]
 * [[Using a custom web.config for Node apps]]
 * [Sending an email when your Azure web site deployment completes](http://blog.amitapple.com/post/56390805814/deployment-email)
+* [[Using Service Principal to perform git operation]]
 
 ### Understanding Kudu and Windows Azure Web Sites
 
