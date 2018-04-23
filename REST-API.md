@@ -233,9 +233,15 @@ Sample of available settings.
     $base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(("{0}:{1}" -f $username, $password)))
     $userAgent = "powershell/1.0"
 
+    # Example 1: call the zip controller API (which uses PUT)
     $apiUrl = "https://{sitename}.scm.azurewebsites.net/api/zip/site/wwwroot/"
     $filePath = "C:\Temp\books.zip"
     Invoke-RestMethod -Uri $apiUrl -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)} -UserAgent $userAgent -Method PUT -InFile $filePath -ContentType "multipart/form-data"
+
+    # Example 2: call the zipdeploy API (which uses POST)
+    $apiUrl = "https://{sitename}.scm.azurewebsites.net/api/zipdeploy"
+    $filePath = "C:\Temp\books.zip"
+    Invoke-RestMethod -Uri $apiUrl -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)} -Method POST -InFile $filePath -ContentType "multipart/form-data"
 
 ## Sample of using REST API with curl
 
