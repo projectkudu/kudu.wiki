@@ -1,3 +1,5 @@
+**Important: the use of this API is highly discouraged. You should instead deploy your entire Function App as a unit. See [this page](https://github.com/Azure/Azure-Functions/wiki/Deploying-Function-Apps-vs-individual-Functions) for more info.**
+
 Note: this document shows how the APIs are called via ARM. If calling them directly on the Kudu endpoint (i.e. `/api/functions/...`), the payload should only include what is shown *inside* the `properties` block below.
 
 ### Getting a function
