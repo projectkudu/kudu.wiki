@@ -224,6 +224,12 @@ It's an optimization that improves the cold start. In case it causes problems, i
 
     WEBSITE_USE_PLACEHOLDER=0
 
+### Disable overlapped recycling
+
+Overlapped recycling makes it so that before the current instance on an app is shut down, a new instance starts. It can in some cases cause file locking issues, in which case you can try turning it off:
+
+    WEBSITE_DISABLE_OVERLAPPED_RECYCLING=1
+
 ### Diagnostics related settings
 
 The name (or relative path to the LogDirectory) of the file where internal errors are logged, for troubleshooting the listener:
