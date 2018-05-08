@@ -48,7 +48,7 @@ All pre-installed Site Extensions are under `%ProgramFiles(x86)%\SiteExtensions`
 - `beta`: all sites get the latest prerelease version of the Extension
 - `disabled`: sites don't get the extension at all
 - Exact version: e.g. 1.2.3456. Sites get this exact version of the Extension. If it does not exist, they get the latest non-prerelease version.
-- Tilde version: ~2 maps to the latest 2.x, including pre-release if any. If no 2.x exists at all, it will use the latest overall non-prerelease.
+- Tilde version: ~2 maps to the latest 2.x non-prerelease if any. Failing that, use the latest 2.x prerelease. If no 2.x exists at all, it will use the latest overall non-prerelease.
 
 Each site can override the version by specifying `<extension>_EXTENSION_VERSION` in the AppSettings (e.g. from the Azure Portal). e.g. for Kudu you could set `KUDU_EXTENSION_VERSION=beta` to make the site get pre-release versions (if any are available).
 
