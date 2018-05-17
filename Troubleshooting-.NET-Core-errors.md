@@ -1,3 +1,5 @@
+**Note**: official documentation now covers this, so please check it out: https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/azure-apps/troubleshoot?view=aspnetcore-2.0
+
 Here are several steps that can help diagnose issues with .NET Core apps:
 
 ## Turn on debug tracing
