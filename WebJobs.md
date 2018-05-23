@@ -11,6 +11,8 @@ To deploy a triggered job copy your binaries to:
 To deploy a continuous job copy your binaries to:
 ```d:\home\site\wwwroot\app_data\jobs\continuous\{job name}```
 
+As an alternative, `d:\home\site\jobs\...` can be used instead of `d:\home\site\wwwroot\app_data\jobs`. This is useful when using Run-From-Zip, which makes `d:\home\site\wwwroot` become read-only.
+
 **Note:** see the Deployment section below for alternative ways of deploying WebJobs.
 
 The following file types are accepted as runnable scripts that can be used as a job:
