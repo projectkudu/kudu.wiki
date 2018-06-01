@@ -20,7 +20,9 @@ A number of common Windows locations are using temporary storage on the local ma
 
 Unlike Persisted files, these files are not shared among site instances. Also, you cannot rely on them staying there. For instance, if you restart a web app, you'll find that all of these folders get reset to their original state.
 
-For Free, Shared and Consumption (Functions) sites, there is a 500MB limit for all these locations together (i.e. not per-folder). For Standard and Basic sites, the limit is very high (50 GB or more).
+For Free, Shared and Consumption (Functions) sites, there is a 500MB limit for all these locations together (i.e. not per-folder).
+
+For Standard and Basic sites, the limit is higher. The exact limit depends on a number of factors, like App Service Plan type and what other apps on the same App Service Plan are using. You should be able to rely on having at least 9 GB of free temp space (between all the apps on the plan).
 
 Another important note is that the Main site and the scm site do not share temp files. So if you write some files there from your site, you will not see them from Kudu Console (and vice versa). You can make them use the same temp space if you disable separation (via [WEBSITE_DISABLE_SCM_SEPARATION](https://github.com/projectkudu/kudu/wiki/Configurable-settings#use-the-same-process-for-the-user-site-and-the-scm-site)). But note that this is a legacy flag, and its use is not recommended/supported.
 
