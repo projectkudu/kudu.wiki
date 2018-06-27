@@ -13,7 +13,7 @@ Sometimes, the issue exists outside of Azure Web Sites. Here are a couple things
 - Understanding the difference between deployment and runtime issues: [[deployment vs runtime issues]].
 - [[Reporting your site name without posting it publicly]]
 - [[Using a git repo to report an issue]]
-- [[Isolating WebJobs and Deployment script issues]]
+- [[Isolating WebJobs, Functions and Deployment script issues]]
 - [[VSTS vs Kudu deployments]]
 - [[Setting up a VSTS account so it can deploy to a Web App]]
 - [[Dealing with locked files during deployment]]
