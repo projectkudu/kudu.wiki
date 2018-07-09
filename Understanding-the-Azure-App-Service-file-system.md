@@ -24,7 +24,7 @@ For Free, Shared and Consumption (Functions) sites, there is a 500MB limit for a
 
 For Standard and Basic sites, the limit is higher and differs depending on the SKU.  The limit applies to all sites in the same App Service Plan.  For instance, if you have 10 sites in S2 App Service Plan, those sites (and their scm sites) will have a combined limit of 13 GB.  See limit for other SKU below.
 
-| SKU Family | B1/S1/etc. | B2/S1/etc. | B3/S3/etc. |
+| SKU Family | B1/S1/etc. | B2/S2/etc. | B3/S3/etc. |
 | :--- | :---: | :---: | :---: |
 | Basic, Standard, Premium | 9 GB | 13 GB | 56 GB |
 | PremiumV2, Isolated | 19 GB | 56 GB | 135 GB |
