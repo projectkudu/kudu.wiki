@@ -26,8 +26,8 @@ For Standard and Basic sites, the limit is higher and differs depending on the S
 
 | SKU Family | B1/S1/etc. | B2/S2/etc. | B3/S3/etc. |
 | :--- | :---: | :---: | :---: |
-| Basic, Standard, Premium | 9 GB | 13 GB | 56 GB |
-| PremiumV2, Isolated | 19 GB | 56 GB | 135 GB |
+| Basic, Standard, Premium | 11 GB | 15 GB | 58 GB |
+| PremiumV2, Isolated | 21 GB | 61 GB | 140 GB |
 
 Another important note is that the Main site and the scm site do not share temp files. So if you write some files there from your site, you will not see them from Kudu Console (and vice versa). You can make them use the same temp space if you disable separation (via [WEBSITE_DISABLE_SCM_SEPARATION](https://github.com/projectkudu/kudu/wiki/Configurable-settings#use-the-same-process-for-the-user-site-and-the-scm-site)). But note that this is a legacy flag, and its use is not recommended/supported.
 
