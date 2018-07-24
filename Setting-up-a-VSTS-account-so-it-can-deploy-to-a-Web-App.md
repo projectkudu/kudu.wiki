@@ -20,6 +20,5 @@ Below should help you trouble shoot the issues.
 
 - Sign into `https://<youraccount>.visualstudio.com/` with the same account and browse the project list.  See if you can't see the project, you are either have insufficient permission to setup continuous with this project.
 - Is your project a git project?  We only support linking with VSTS git project.
-- Are you a Project Admin to the project?  We only support linking with VSTS git project that you are Project Admin.  To check, browse to the project and open the project settings tab (gear icon on the top center tab).  See if the `Service Hooks` tab is visible and you are able to navigate into it without issue.   If not, you are not a Project Admin of the project.   
-
+- Are you a [VSTS project collection administrator or organization owner permissions](https://docs.microsoft.com/en-us/vsts/billing/set-up-billing-for-your-organization-vs?view=vsts#prerequisites)?  We only support linking with VSTS git project that you are one or both of those.  To check, browse to the project and open the project settings tab (gear icon on the top center tab).  See if the `Service Hooks` tab is visible and you are able to navigate into it without issue.
  
