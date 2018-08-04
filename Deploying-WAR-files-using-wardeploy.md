@@ -43,6 +43,11 @@ $base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(("{0
 $apiUrl = "https://$sitename.scm.azurewebsites.net/api/wardeploy"
 Invoke-RestMethod -Uri $apiUrl -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)} -Method POST -InFile $warFilePath -ContentType "multipart/form-data"
 ```
+
+### Deploying to apps other than ROOT
+
+By default, `wardeploy` deploys to the `ROOT` app. Optionally, you can simply use the query parameter `name` to specify the name of the app you want to deploy to: `/api/wardeploy?name=NAME_OF_APP`. For example, `/api/wardeploy?name=myapp` will deploy to the `/home/site/wwwroot/webapps/myapp` directory instead of `/home/site/wwwroot/webapps/ROOT`.
+
 # How does _wardeploy_ work
 
 _wardeploy_ builds on top of [zip push deploy](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file). In simplest terms, it takes over the unpacking of the WAR file from Tomcat by unpacking it by itself. The WAR file is unpacked to a temporary location and the unpacked contents are then copied over to the appropriate directory in `/home/site/wwwroot/webapps`. While doing this, only the files that have changed since the previous deployment are copied. This works great with scaled out web apps as Tomcat no more performs the unpacking, thereby eliminating the race conditions.
