@@ -57,6 +57,12 @@ By default, Kudu automatically update submodules before doing a deployment. To t
 
 Note: this is support as an Azure App Setting, but not in the .deployment file.
 
+### Disabling the app_offline.htm behavior
+
+By default, Kudu automatically creates a temporary app_offline.htm (if it is not already present) before doing a deployment. To turn that off:
+
+    SCM_CREATE_APP_OFFLINE=0
+
 ### Using a git shallow clone in Continuous Deployment scenarios
 
 For large repos, you can make Kudu use a shallow clone when it clones your repo from GitHub or Bitbucket, which can save disk space. Shallow clones can be tricky, so make sure you understand what they are before using this. It is off by default. To turn it on:
