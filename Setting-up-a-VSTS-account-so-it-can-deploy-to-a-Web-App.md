@@ -1,3 +1,6 @@
+**This content is obsolete. See [this document](https://docs.microsoft.com/en-us/azure/devops/pipelines/apps/cd/deploy-webdeploy-webapps) for guidance on setting up DevOps Pipelines with Azure App Service.**
+
+
 The Azure Portal supports setting up continuous deployment from a VSTS account. One tricky part is that it requires your VSTS account to be linked with one of your Azure subscription.
 
 ## Linking your VSTS account to your Azure subscription
