@@ -162,6 +162,12 @@ See [this forum thread](http://social.msdn.microsoft.com/Forums/windowsazure/en-
 
     WEBSITE_LOAD_USER_PROFILE=1
 
+### The system cannot find the file specified issue with X509Certificate2
+
+If you new up X509Certificate2 instance from a pfx file or cert encoded containing private key, you may run into **CryptographicException: The system cannot find the file specified.**.  The reason is Windows stores private key as a file under a user profile directory.   By default, Azure Web App (AppService) does not load user profile (avoid overhead for majority scenarios where it is not needed).  Hence, the **The system cannot find the file specified.** issue.  To work around, set the below appSetting to enable User Profile.  
+ 
+    WEBSITE_LOAD_USER_PROFILE=1
+
 ### Turning on the 'local cache' feature.
 
 This feature copies the site bits to the faster local drive before running them. Se [this post](https://azure.microsoft.com/en-us/documentation/articles/app-service-local-cache/) for more info.
