@@ -13,13 +13,13 @@ _wardeploy_ is available as a REST API - `/api/wardeploy` - and can be used to d
 
 ## bash
 
-Run the following script after editing the placeholder values for web app name, credentials, etc. [This](https://github.com/projectkudu/kudu/wiki/Deployment-credentials) wiki page explains how you can get the credentials for your web app.
+Run the following script after editing the placeholder values for web app name, credentials, etc. [This](https://github.com/projectkudu/kudu/wiki/Deployment-credentials) wiki page explains how you can get the [credentials for your web app](https://github.com/projectkudu/kudu/wiki/Deployment-credentials).
 
 ```bash
 
 # *** BEGIN *** Customizations
-sitename='siteabc1' # if you site is siteabc1.azurewebsites.net
-username='yourusername'
+sitename='site1' # if you site is site1.azurewebsites.net
+username='yourusername' # Example: username='$site1' (NOT 'site1\$site1', NOT 'site1\site1'. Also, note the single quotes.)
 password='yourpassword'
 warFilePath='./test1.war'
 # *** END *** Customizations
@@ -29,12 +29,12 @@ curl -X POST -u $username:$password https://$sitename.scm.azurewebsites.net/api/
 
 ## Powershell
 
-Run the following script after editing the placeholder values for web app name, credentials, etc. [This](https://github.com/projectkudu/kudu/wiki/Deployment-credentials) wiki page explains how you can get the credentials for your web app.
+Run the following script after editing the placeholder values for web app name, credentials, etc. [This](https://github.com/projectkudu/kudu/wiki/Deployment-credentials) wiki page explains how you can get the [credentials for your web app](https://github.com/projectkudu/kudu/wiki/Deployment-credentials).
 
 ```powershell
 # *** BEGIN *** Customizations
-$sitename='siteabc1' # if you site is siteabc1.azurewebsites.net
-$username='yourusername'
+$sitename='site1' # if you site is site1.azurewebsites.net
+$username='yourusername' # Example: $username='$site1' (NOT 'site1\$site1', NOT 'site1\site1'. Also, note the single quotes.)
 $password='yourpassword'
 $warFilePath='D:\test1.war'
 # *** END *** Customizations
