@@ -16,6 +16,10 @@ You can also right click on a process and choose Properties.  From here, you can
 
 ## Preventing files from being locked
 
+### Run from a package
+
+This [feature](https://github.com/Azure/app-service-announcements/issues/84) greatly reduces the chances of running into locked files issues, and also has a number of other benefits, as described on that link.
+
 ### Stopping the site before deploying
 
 There are two sites for a given Web App:
