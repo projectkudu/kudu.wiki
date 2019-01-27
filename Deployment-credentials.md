@@ -49,8 +49,8 @@ When using user-level credentials, note that you need to prepend the site name t
 * With user-level credentials: **MyCoolSite\davidebbo**
 * With site-level credentials: either **MyCoolSite\\$MyCoolSite**, **$MyCoolSite** or, simply, **MyCoolSite** would work.
 
-For user with **CSP** subscription, to access FTP with user-level credential, you must provide the tenantId (guid) directive.  This is similar info user needs to provide when accessing portal (https://portal.azure.com/tenantName).
+For user with **CSP** subscription, to access FTP with user-level credential, you must provide the User's tenantId (guid) directive.
 
-* With user-level credentials: **MyCoolSite\davidebbo@tenantId**
+* With user-level credentials: **MyCoolSite\davidebbo@userTenantId**
 
 See more details about [[accessing files via ftp]].
