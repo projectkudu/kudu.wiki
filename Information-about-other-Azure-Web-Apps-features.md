@@ -7,4 +7,3 @@
 * [[Admin site]]
 * [[MySQL in-app]]
 * [[ResourceGroup VS. WebSpace]]
-* [[Azure AppService Private Certificates]]
