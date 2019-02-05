@@ -191,6 +191,7 @@ Directory metadata caching: will not cache content of the files, only the direct
 
 ### Enabling the new http scaling mode
 
+ This is the default behaviour for both v1 and v2 Azure Functions apps. [HTTP Scaling](https://github.com/Azure/app-service-announcements/issues/90)
     WEBSITE_HTTPSCALEV2_ENABLED=1
 
 ### Using Run-From-Package feature
