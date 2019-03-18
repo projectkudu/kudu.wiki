@@ -63,13 +63,13 @@ The VFS API is based on <https://github.com/c9/vfs-http-adapter>. Paths with tra
 ## Zip Deployment
 See [[Deploying from a zip file or url]] for details.
 
-    POST /api/zipdeploy
+    POST /api/zipdeploy -T zip-file
     Deploy from zip.
 
     PUT /api/zipdeploy -d "{'packageUri':'zip-url'}"  -H "Content-Type: application/json"
     Deploy from zip url.
 
-    POST /api/zipdeploy?isAsync=true
+    POST /api/zipdeploy?isAsync=true -T zip-file
     Deploy from zip asynchronously. The Location header of the response will contain a link to a pollable deployment status.
 
 ## Deployment
