@@ -66,6 +66,9 @@ See [[Deploying from a zip file or url]] for details.
     POST /api/zipdeploy
     Deploy from zip.
 
+    PUT /api/zipdeploy -d "{'packageUri':'zip-url'}"  -H "Content-Type: application/json"
+    Deploy from zip url.
+
     POST /api/zipdeploy?isAsync=true
     Deploy from zip asynchronously. The Location header of the response will contain a link to a pollable deployment status.
 
