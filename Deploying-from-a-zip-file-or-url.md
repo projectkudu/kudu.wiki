@@ -27,5 +27,6 @@ Kudu's [zip API](https://github.com/projectkudu/kudu/wiki/REST-API#zip) is an ef
 
 ## Issues and investigation
 
-### Zip deploy does not update node module files for NPM 5.6 and later
-See #2917, since
+- Zip deploy **does not update** node module files for NPM 5.6 and later
+
+See https://github.com/projectkudu/kudu/issues/2917 and https://github.com/npm/npm/issues/20439.    This affects the default zipdeploy behavior where it is optimized to only copy files that are changed.   To workaround the issue, do set appSettings `SCM_ZIPDEPLOY_DONOT_PRESERVE_FILETIME=1`.   Zipdeploy files will always be updated and, as a result, overwriting the existing ones regardless of change.
