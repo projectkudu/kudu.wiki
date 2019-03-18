@@ -1,9 +1,12 @@
-To deploy the content of a zip file to your site, `POST` the zip to `/api/zipdeploy`.
+To deploy the content of a zip file or URL to your site.
 
 Using curl:
 
 ```
-curl -X POST -u <user> --data-binary @<zipfile> https://{sitename}.scm.azurewebsites.net/api/zipdeploy
+curl -X POST -u <user> https://{sitename}.scm.azurewebsites.net/api/zipdeploy -T <zipfile> 
+
+curl -X PUT -u <user> https://{sitename}.scm.azurewebsites.net/api/zipdeploy -H "Content-Type: application/json" -d "{'packageUri':'<zipUrl'}"  
+
 ```
 
 `zipdeploy` is intended for fast and easy deployments from development environments, as well as deployment of ready-to-run sites built by continuous integration services such as [Visual Studio Team Services](https://www.visualstudio.com/team-services/). Unlike other Kudu deployment mechanisms, **Kudu assumes by default that deployments from zip files are ready to run and do not require additional build steps during deployment**, such as `npm install` or `dotnet restore`/`dotnet publish`. This can be overridden by setting the [`SCM_DO_BUILD_DURING_DEPLOYMENT` deployment setting](https://github.com/projectkudu/kudu/wiki/Configurable-settings#enabledisable-build-actions) to `true`, or by specifying [custom script generator arguments](https://github.com/projectkudu/kudu/wiki/Configurable-settings#taking-over-the-script-generator-command-line) or a [custom deployment script](https://github.com/projectkudu/kudu/wiki/Configurable-settings#take-over-the-whole-deployment-script).
