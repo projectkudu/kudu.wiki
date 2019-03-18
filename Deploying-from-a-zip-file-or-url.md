@@ -27,6 +27,5 @@ Kudu's [zip API](https://github.com/projectkudu/kudu/wiki/REST-API#zip) is an ef
 
 ## Issues and investigation
 
-# Zip deploy does not update node module files for NPM 5.6 and later
-
-https://github.com/projectkudu/kudu/issues/2917
+### Zip deploy does not update node module files for NPM 5.6 and later
+See #2917, since
