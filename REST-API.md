@@ -61,7 +61,7 @@ The VFS API is based on <https://github.com/c9/vfs-http-adapter>. Paths with tra
     unless they need to be overwritten by files in the zip. The path can be nested (e.g. `folder1/folder2`), and needs to exist.
 
 ## Zip Deployment
-See [[Deploying from a zip file]] for details.
+See [[Deploying from a zip file or url]] for details.
 
     POST /api/zipdeploy
     Deploy from zip.
