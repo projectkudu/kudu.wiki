@@ -24,3 +24,9 @@ Kudu's [zip API](https://github.com/projectkudu/kudu/wiki/REST-API#zip) is an ef
 * **Build support**: By default, `zipdeploy` assumes that the zip contains a ready-to-run site, but Kudu's built-in build process can be re-enabled via the [`SCM_DO_BUILD_DURING_DEPLOYMENT` deployment setting](https://github.com/projectkudu/kudu/wiki/Configurable-settings#enabledisable-build-actions-preview).
 * **Safe deployment**: `zipdeploy` engages Kudu's deployment locks, preventing multiple simultaneous deployments from clobbering your site.
 * **Auto Swap and container restart support**: A zip deployment will trigger an [Auto Swap](https://docs.microsoft.com/en-us/azure/app-service/web-sites-staged-publishing#Auto-Swap) if your site is configured for it. On App Service on Linux, zip deployment will trigger a restart of the app container.
+
+## Issues and investigation
+
+** Zip deploy does not update node module files for NPM 5.6 and later
+
+https://github.com/projectkudu/kudu/issues/2917
