@@ -23,6 +23,14 @@ In there, you will see the following structure (or at least a subset of it):
                 freb.xsl
         site
             wwwroot
+                App_Data
+                    jobs
+                        continuous
+                            job1
+                                ..    // job1 contents
+                        triggered
+                            job2
+                                ..    // job2 contents
                 hello.htm             // The files that are live in your app
             repository                // Your repo, including working files (i.e. not bare)
                 .git
