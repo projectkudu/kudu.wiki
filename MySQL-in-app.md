@@ -43,7 +43,7 @@ $conn->close();
 
 #### Where can I find MySql Credentials (connection string)?
 
-The connection string flows to your application as an env variable `MYSQLCONNSTR_localdb`.  Beware that we are *not* using the default MySql port (3306).  In fact, the port number may vary for each application life cycle depending on its availability at startup time.  The port info is also available as an env variable `WEBSITE_MYSQL_PORT` to your site.
+The connection string flows to your application as an env variable `MYSQLCONNSTR_localdb`.   The env is added to the main site process.  For SCM/Kudu site, one may read the same info from `D:\home\data\mysql\MYSQLCONNSTR_localdb.txt` file.  Beware that we are *not* using the default MySql port (`3306`).  In fact, the port number may vary for each application life cycle depending on its availability at startup time.  The port info is also available as an env variable `WEBSITE_MYSQL_PORT` to your site.
   
 #### How to use phpMyAdmin with MySql in-app?
 
