@@ -201,6 +201,46 @@ Use the following technique if you need to make changes to php.ini that can't be
 </configuration> 
 ```
 
+### Use custom php-cgi.exe
+Use the following technique if you want to bring your own php-cgi.exe (for example, `D:\home\site\custom-php\php-cgi.exe`)
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
+  <system.webServer>
+    <runtime xdt:Transform="InsertIfMissing">
+      <environmentVariables xdt:Transform="InsertIfMissing">
+        <add name="EDISGA" value="VALUE2" xdt:Locator="Match(name)" xdt:Transform="InsertIfMissing" />
+        <add name="PATH" value="%PATH%;%HOME%\BAR" xdt:Locator="Match(name)" xdt:Transform="InsertIfMissing" />
+      </environmentVariables>
+    </runtime>
+    <defaultDocument enabled="true" xdt:Transform="SetAttributes(enabled)">
+      <files>
+        <add value="index.php" xdt:Locator="Match(value)" xdt:Transform="InsertIfMissing"/>
+      </files>
+    </defaultDocument>
+    <directoryBrowse enabled="false" xdt:Transform="SetAttributes(enabled)"/>
+    <fastCgi>
+      <application fullPath="D:\home\site\custom-php\php-cgi.exe" activityTimeout="600" requestTimeout="601" instanceMaxRequests="10000" maxInstances="0" signalBeforeTerminateSeconds="5" xdt:Transform="Insert">
+        <environmentVariables>
+          <environmentVariable name="PHP_FCGI_MAX_REQUESTS" value="10000" />
+          <environmentVariable name="PHPRC" value="D:\home\site\custom-php\php.ini" />
+        </environmentVariables>
+      </application>
+    </fastCgi>
+  </system.webServer>
+  <location path="%XDT_SITENAME%" xdt:Transform="InsertIfMissing" xdt:Locator="Match(path)">
+    <system.webServer xdt:Transform="InsertIfMissing">
+      <handlers accessPolicy="Read, Script" xdt:Transform="InsertIfMissing">
+        <add name="MYPHP_FastCGI" path="*.php" verb="GET,HEAD,POST" modules="FastCgiModule" scriptProcessor="D:\home\site\custom-php\php-cgi.exe"
+        resourceType="Either"
+         xdt:Transform="Insert"/>
+      </handlers>
+       </system.webServer>
+      </location>
+</configuration>
+```
+
 ### Adding an ASP Classic attribute
 
 e.g. this enables parent paths
@@ -226,7 +266,7 @@ e.g. this enables native module (native module must be registered at globalModul
     </globalModules>
   </system.webServer>
 </configuration>
-```
+``` 
 
 ### Registering an IIS Managed HttpModule
 
