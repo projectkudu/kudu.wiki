@@ -40,3 +40,8 @@ It seems to be a general msysgit issue that people run into occasionally (not re
 The workaround is to make a dummy commit (e.g. using `--allow-empty` so you don't have to change any files) and push again. If you want to keep your repo clean, you can then reset that commit and force push.
 
 Our hope is that this issue is fixed in the newest msysgit (version 2.5.x). Right now, Kudu is still using an older build (1.8.4). Unless we find some issues with using the newer build, we're planning to move to it before the end of 2015, and hopefully this will take care of this.
+
+### Request time out after 4 mins
+
+The http requests coming for an App Service will first arrive at the load balancer (aka. FrontEnd) before getting forwarded to the worker machine.   There is a hardcoded timeout of 4 mins on load balancer.  Meaning, once the request is forwarded if there is a period of 4 mins without response writing back, the load balance will timeout the request with 502 to caller.   The worker may not be aware about this and continue to execute the request till completion (200 status in IISLog).  To workaround this timeout, an App Service must keep writing the response back and avoid this 4 mins gap of idle response.  
+
