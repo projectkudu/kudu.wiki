@@ -1,6 +1,6 @@
 ### Overview
 
-The goal is to exclude the unhealthy instance(s) from serving the requests (improve reliability).  User can specify the health check path (using resource explorer below as well as from Portal/CLI) to represent the health of the App Service instance.   We will ping the health check path every 2 mins.  The unhealthy instance is defined as failing to response to the health check ping for 10 mins. 
+The goal is to exclude the unhealthy instance(s) from serving the requests (improve reliability).  User can specify the health check path (using resource explorer below as well as from Portal/CLI) to represent the health of the App Service instance.   We will ping the health check path on all instances every 2 mins.  The unhealthy instance is defined as failing to response to the health check ping for 10 mins. 
 
 
 ![](https://user-images.githubusercontent.com/1088218/57802803-a0585580-770b-11e9-9779-a4068c54e21d.PNG)
