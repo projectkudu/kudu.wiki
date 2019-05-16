@@ -8,4 +8,4 @@ The goal is to exclude the unhealthy instance(s) from serving the requests (impr
 ### Scopes
 As of now, the instance will be excluded from serving requests.   Once the health check succeeds, it will be put back in the rotation.  User may get alert (TBD) and monitoring (TBD) of those events.  User is advised to incorporate an auto-heal to try to recover the instance.
 
-For the next release (Jun'19), the unhealthy instance will be replaced with new one.  There will be throttled on replacement limit per hour and per day.
+For the next release (Jun'19), the unhealthy instance will be replaced with new one.  There will be limit on number of worker replacement per hour and per day.
