@@ -6,7 +6,9 @@ The Health Check feature is used to exclude the unhealthy instance(s) from servi
 
 ## Behavior
 
-When Health Checks are enabled, 
+When Health Checks are enabled, App Service will ping the provided path. If a successful response code is not received after 5 pings, the site is considered "unhealthy". All "unhealthy" instances will be removed from the App Service load balancer. App Service will remove instances from the load balancer until there is only 1 instance remaining (see [the roadmap](#roadmap) below) If all instances are found to be "unhealthy", we will not remove the sites from rotation.
+
+When an instance is removed from the load balancer rotation, App Service continues to ping the health check endpoint. The site will be returned to the load balancer if a successful response code is received in future pings.
 
 ## Usage
 
@@ -16,14 +18,19 @@ To enable the feature, open the App Service Resource explorer from the App Servi
 
 ![](https://user-images.githubusercontent.com/1088218/57802803-a0585580-770b-11e9-9779-a4068c54e21d.PNG)
 
+You must have 2 or more instances for the feature to take effect. 
+
 ### The Health Check Path
 
 The health check path should check the critical components of your application. For example, if you application depended on a database and a messaging system, the health check endpoint should perform a (minimal) database query and send a quick message. 
 
 The path must be unauthenticated and respond within two minutes with a status code between 200 and 299 (inclusive). If the path is authenticated, does not respond within two minutes, or returns a status code outside the range, then the instance is considered "unhealthy". Health Check integrates with [Easy Auth](https://docs.microsoft.com/en-us/azure/app-service/overview-authentication-authorization) so our service will be able to ping the endpoint if Easy Auth is enabled. However if you are using your own authentication system, the health check path must be unauthenticated.
 
-## Limitations
+## Roadmap
 
-As of now, the instance will be excluded from serving requests.   Once the health check succeeds, it will be put back in the rotation.  User may get alert (TBD) and monitoring (TBD) of those events.  User is advised to incorporate an auto-heal to try to recover the instance.
+This feature is currently in preview. We plan to support the following scenarios before moving this feature to GA.
 
-For the next release (Jun'19), the unhealthy instance will be replaced with new one.  There will be limit on number of worker replacement per hour and per day.
+- Ability for a user to specify a lower limit of instances to be kept in rotation
+- Alerts and monitoring when instances are added to or removed from the rotation
+- Unhealthy instances will be replaced with new one. (There will be limit on number of worker replacement per hour and per day.)
+  - In the meantime, users are advised to incorporate an auto-heal to try to recover the instance
