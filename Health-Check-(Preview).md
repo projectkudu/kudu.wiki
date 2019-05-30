@@ -31,6 +31,7 @@ The path must be unauthenticated and respond within two minutes with a status co
 This feature is currently in preview. We plan to support the following scenarios before moving this feature to GA.
 
 - Ability for a user to specify a lower limit of instances to be kept in rotation
+- Ability to configure the number of pings before the instance is removed from rotation
 - Alerts and monitoring when instances are added to or removed from the rotation
 - Unhealthy instances will be replaced with new one. (There will be limit on number of worker replacement per hour and per day.)
   - In the meantime, users are advised to incorporate an auto-heal to try to recover the instance
