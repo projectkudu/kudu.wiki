@@ -7,4 +7,4 @@
 * [[Admin site]]
 * [[MySQL in-app]]
 * [[ResourceGroup VS. WebSpace]]
-* [[Health Check Feature]]
+* [[Health Check (Preview)]]
