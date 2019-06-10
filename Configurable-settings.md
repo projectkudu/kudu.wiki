@@ -302,7 +302,7 @@ Note: this only applies if you don't set `WEBSITE_WEBDEPLOY_USE_SCM=false`
 
 ### Ensure Update Site and Update SiteConfig to take effect synchronously.
 
-To ensure, REST api calls to update site and site config are completely applied to all instances before returning.
+To ensure, REST api calls to update site and siteconfig are completely applied to all instances before returning.  This is the default if using ARM template - to avoid race condition with subsequent ARM calls.
 
     WEBSITE_ENABLE_SYNC_UPDATE_SITE=1
 
