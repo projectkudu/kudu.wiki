@@ -293,6 +293,19 @@ When separation enabled (the default), the main site and scm site run in differe
 
 Please be aware that turning off separation is considered to be a legacy mode that is no longer fully supported.
 
+
+### Attempt to rename DLLs if they can't be copied during a WebDeploy deployment
+
+Note: this only applies if you don't set `WEBSITE_WEBDEPLOY_USE_SCM=false`
+
+    MSDEPLOY_RENAME_LOCKED_FILES=1
+
+### Ensure Update Site and Update SiteConfig to take effect synchronously.
+
+To ensure, REST api calls to update site and site config are completely applied to all instances before returning.
+
+    WEBSITE_ENABLE_SYNC_UPDATE_SITE=1
+
 ### Pre-start the SCM site as part of site creation (needs to be set in the site creation call)
 
     WEBSITE_START_SCM_ON_SITE_CREATION=true
