@@ -99,6 +99,10 @@ By default, kudu starts deployment as soon as git repository is updated. You can
 
     SCM_USE_FUNCPACK=1
 
+### Other
+
+The environment variable `WEBSITE_HOSTNAME` contains the current host name of the slot. However it is by default slot sticky so that it will not cause a production slot restart during swap.
+
 ## Diagnostic related settings
 
 ### Changing the trace level
