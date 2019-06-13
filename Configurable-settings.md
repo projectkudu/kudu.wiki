@@ -318,7 +318,7 @@ This can be useful in some scenarios where they can get out of sync.  This is al
 
     WEBSITE_SKIP_ALL_BINDINGS_IN_APPHOST_CONFIG=1
 
-There is another setting that can be used as an alternative to the previous one to generate just one fixed binding, to make WCF happy in some scenarios:
+In the case of a storage volume failover or reconfiguration, your app is switched over to a standby storage volume. Creating the App Setting below on all slots will prevent your worker process from recycling when the storage infrastructure changes. Do not set this value if you are running a Windows Communication Foundation (WCF) application. If you are not using a WFC application there is no downside to creating this App Setting.  
 
     WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG=1
 
