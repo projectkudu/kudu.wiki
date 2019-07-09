@@ -13,6 +13,7 @@ Azure Web Apps sets some environment variables with information about your Web A
 - `WEBSITE_INSTANCE_ID` - The id representing the VM that the site is running on (If site runs on multiple instances, each instance will have a different id).
 - `WEBSITE_NODE_DEFAULT_VERSION` - The default node version this website is using.
 - `WEBSOCKET_CONCURRENT_REQUEST_LIMIT` - The limit for websocket's concurrent requests.
+- `WEBSITE_COUNTERS_ALL` - all perf counters (ASPNET, APP and CLR) in JSON format.  You can access specific one such as ASPNET by `WEBSITE_COUNTERS_ASPNET`.
 
 ### Environment Variables used to get perf counters
 
