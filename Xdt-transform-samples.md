@@ -464,3 +464,18 @@ Add `CONTENT_TYPE` to the list of allowed variables:
   </system.webServer>
 </configuration>
 ```
+
+### Browser (chrome) to display log file instead of download
+
+Add `.log` mimetype.   If you want this to apply to SCM (kudu) only, add scmApplicationHost.xdt file (instead of applicationHost.xdt).
+
+```xml
+<?xml version="1.0"?>
+<configuration xmlns:xdt="http://schemas.microsoft.com/XML-Document-Transform">
+  <system.webServer>
+    <staticContent>
+      <mimeMap fileExtension=".log" mimeType="text/plain" xdt:Locator="Match(fileExtension)" xdt:Transform="InsertIfMissing" />
+    </staticContent>
+  </system.webServer>
+</configuration>
+```
