@@ -26,6 +26,30 @@ The health check path should check the critical components of your application. 
 
 The path must be unauthenticated and respond within two minutes with a status code between 200 and 299 (inclusive). If the path is authenticated, does not respond within two minutes, or returns a status code outside the range, then the instance is considered "unhealthy". Health Check integrates with [Easy Auth](https://docs.microsoft.com/en-us/azure/app-service/overview-authentication-authorization) so our service will be able to ping the endpoint if Easy Auth is enabled. However if you are using your own authentication system, the health check path must be unauthenticated.
 
+## Monitoring and Alert
+
+The Health Check status per instance is accessible thru monitoring.  One could view thru portal (TBD) or use [ARMClient](https://github.com/projectkudu/ARMClient) to query the information.   For instance, ...
+
+### Query recent overall status
+```
+ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&interval=FULL"
+```
+
+### Query hourly status during given period
+```
+ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&timespan=2019-08-01T00:00:00.000Z/2019-08-02T00:00:00.000Z&interval=PT1H"
+```
+
+### Query detail for each worker instances
+```
+ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq '*'"
+```
+
+### Query specific worker instance
+```
+ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq 'RD00155D82AC9D'"
+```
+
 ## Roadmap
 
 This feature is currently in preview. We plan to support the following scenarios before moving this feature to GA.
