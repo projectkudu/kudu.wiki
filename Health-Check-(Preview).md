@@ -26,17 +26,25 @@ The health check path should check the critical components of your application. 
 
 The path must respond within two minutes with a status code between 200 and 299 (inclusive). If the path does not respond within two minutes, or returns a status code outside the range, then the instance is considered "unhealthy". Health Check integrates with [Easy Auth](https://docs.microsoft.com/en-us/azure/app-service/overview-authentication-authorization) so our service will be able to ping the endpoint if Easy Auth is enabled. However if you are using your own authentication system, the health check path must be unauthenticated.
 
-## Monitoring
+## Monitoring and Alerts
 
-The Health Check status of each instance is accessible through the monitoring APIs below. You can use [ARMClient](https://github.com/projectkudu/ARMClient) to query the information.
+Once the feature has been turned on, you can visualize the Health Check status of each instance in the Portal by going to **Monitoring** > **Metrics**. In the metrics dropdown list, select "Health Check Status". This will show your healthy instances as a percentage. 
 
-### Recent overall status
+    ![Health Check Visualization](https://i.imgur.com/JeAsEiR.png)
+
+From here, you can pin the graph to your dashboard, or create an alert.
+
+### Metric APIs 
+
+The data is also accessible through the monitoring APIs below. You can use [ARMClient](https://github.com/projectkudu/ARMClient) to query the information.
+
+#### Recent overall status
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&interval=FULL"
 ```
 
-### Hourly status during given period
+#### Hourly status during given period
 
 The `timespan` query parameter is a string with two datetimes separated by a `/`. 
 
@@ -44,13 +52,13 @@ The `timespan` query parameter is a string with two datetimes separated by a `/`
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&timespan=2019-08-01T00:00:00.000Z/2019-08-02T00:00:00.000Z&interval=PT1H"
 ```
 
-### Detail for all worker instances
+#### Detail for all worker instances
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq '*'"
 ```
 
-### Detail of a specific worker
+#### Detail of a specific worker
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq 'RD00155D82AC9D'"
