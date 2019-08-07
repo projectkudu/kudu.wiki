@@ -30,13 +30,13 @@ The path must respond within two minutes with a status code between 200 and 299 
 
 The Health Check status of each instance is accessible through the monitoring APIs below. You can use [ARMClient](https://github.com/projectkudu/ARMClient) to query the information.
 
-### Query recent overall status
+### Recent overall status
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&interval=FULL"
 ```
 
-### Query hourly status during given period
+### Hourly status during given period
 
 The `timespan` query parameter is a string with two datetimes separated by a `/`. 
 
@@ -44,13 +44,13 @@ The `timespan` query parameter is a string with two datetimes separated by a `/`
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&timespan=2019-08-01T00:00:00.000Z/2019-08-02T00:00:00.000Z&interval=PT1H"
 ```
 
-### Query detail for each worker instances
+### Detail for all worker instances
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq '*'"
 ```
 
-### Query specific worker instance
+### Detail of a specific worker
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq 'RD00155D82AC9D'"
