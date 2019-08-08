@@ -30,21 +30,40 @@ The path must respond within two minutes with a status code between 200 and 299 
 
 Once the feature has been turned on, you can visualize the Health Check status of each instance in the Portal by going to **Monitoring** > **Metrics**. In the metrics dropdown list, select "Health Check Status". This will show your healthy instances as a percentage. 
 
-    ![Health Check Visualization](https://i.imgur.com/JeAsEiR.png)
+![Health Check Visualization](https://i.imgur.com/JeAsEiR.png)
 
-From here, you can pin the graph to your dashboard, or create an alert.
+### Show Status by Instance
 
-### Metric APIs 
+If your web app has been scaled out, you can show the statuses for each instance. Click **Apply Splitting** > **Instance**.
+
+![Split health check statuses](https://i.imgur.com/T3b4iw9.png)
+
+This will show the statuses for each instance on the graph. The instance IDs are shown on the bottom left.
+
+![Instance IDs on bottom left](https://i.imgur.com/NYfd3bk.png)
+
+### Create an Alert
+
+You can create an alert based off this metric, such as sending an SMS message or an email.
+
+1. While viewing the graph, select **New Alert Rule**
+2. Under **Condition**, click the link *"Whenever the Health check status is <logic undefined>"*
+3. In the new tab, change **Operator** to *"Less than or equal to"* or *"Less than"*
+4. Set a **Threshold value**
+  ![Create an alert](https://i.imgur.com/rg0D5X2.png)
+5. Finally, configure your action. You will need to create an Action Group. For more information on Action Groups, see [this article](https://docs.microsoft.com/en-us/azure/azure-monitor/platform/action-groups#create-an-action-group-by-using-the-azure-portal).
+
+## Metric APIs 
 
 The data is also accessible through the monitoring APIs below. You can use [ARMClient](https://github.com/projectkudu/ARMClient) to query the information.
 
-#### Recent overall status
+### Recent overall status
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&interval=FULL"
 ```
 
-#### Hourly status during given period
+### Hourly status during given period
 
 The `timespan` query parameter is a string with two datetimes separated by a `/`. 
 
@@ -52,13 +71,13 @@ The `timespan` query parameter is a string with two datetimes separated by a `/`
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&timespan=2019-08-01T00:00:00.000Z/2019-08-02T00:00:00.000Z&interval=PT1H"
 ```
 
-#### Detail for all worker instances
+### Detail for all worker instances
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq '*'"
 ```
 
-#### Detail of a specific worker
+### Detail of a specific worker
 
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq 'RD00155D82AC9D'"
