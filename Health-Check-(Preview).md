@@ -1,6 +1,6 @@
 ## Overview
 
-The Health Check feature is used to exclude the unhealthy instance(s) from serving requests and improve reliability.  You can specify the endpoint of your application that represents the health of your web app. Our service will ping the health check path on all instances every 2 mins. If an instance does not respond within 10 minutes (5 pings), the instance is determined to be "unhealthy" and our service will stop routing requests to it.
+The Health Check feature is used to prevent unhealthy instance(s) from serving requests, thus improving availability.  You can specify the endpoint of your application that represents the health of your web app. The feature will ping the health check path on all instances every 2 minutes. If an instance does not respond within 10 minutes (5 pings), the instance is determined to be "unhealthy" and our service will stop routing requests to it.
 
 > This feature is currently in preview. You are welcome to use the feature and provide feedback to Jason\<dot>Freeberg\<at>Microsoft\<dot>com.
 
