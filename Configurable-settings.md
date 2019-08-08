@@ -185,6 +185,8 @@ Also, the size of the cache can be changed (default is 300MB):
 
 ### Turning on the 'dynamic cache' feature.
 
+> By default, Dynamic Cache is turned on in App Service and the WEBSITE_DYNAMIC_CACHE is 1.
+
 Full content caching: caches both file content and directory/file metadata (timestamps, size, directory content):
 
     WEBSITE_DYNAMIC_CACHE=1
