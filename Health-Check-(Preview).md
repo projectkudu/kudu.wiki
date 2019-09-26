@@ -12,7 +12,7 @@ When an instance is removed from the load balancer rotation, App Service continu
 
 ## Usage
 
-*A bug has been identified and fixed for Linux apps. The fix will be released to all Linux apps by the end of October. Until then, the HealthCheck will not report metrics for Linux apps.* Thank you to our preview users who raised the issue!
+**A bug has been identified and fixed for Linux apps. The fix will be released to all Linux apps by the end of October. Until then, the HealthCheck will not report metrics for Linux apps.**
 
 ### Enabling
 
