@@ -12,6 +12,8 @@ When an instance is removed from the load balancer rotation, App Service continu
 
 ## Usage
 
+*A bug has been identified and fixed for Linux apps. The fix will be released to all Linux apps by the end of October. Until then, the HealthCheck will not report metrics for Linux apps.* Thank you to our preview users who raised the issue!
+
 ### Enabling
 
 To enable the feature, open the App Service Resource explorer from the App Service blade in the portal under "Development Tools". The resource explorer will open to the top-level view of your App Service. Expand the "config" section and click the "web" tab. Add an element with the name, `"healthCheckPath"`, and whose value is the path of your application that our service will ping.
