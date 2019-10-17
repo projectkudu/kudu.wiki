@@ -306,7 +306,6 @@ The `status` can take the following values:
 - PendingRestart
 - Stopped
 - Aborted
-- Abandoned
 - Success
 - Failure
 
