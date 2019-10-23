@@ -178,10 +178,9 @@ This feature copies the site bits to the faster local drive before running them.
 
     WEBSITE_LOCAL_CACHE_OPTION=Always
 
-Also, the size of the cache can be changed (default is 300MB):
+Also, the size of the cache can be changed. The default is 1GB (1000MB). The following app setting increases the local cache to 1.5GB (1500MB). You can increase the size up to 2 GB (2000 MB) per app.
 
-    WEBSITE_LOCAL_CACHE_SIZEINMB=500
-
+    WEBSITE_LOCAL_CACHE_SIZEINMB=1500
 
 ### Turning on the 'dynamic cache' feature.
 
