@@ -166,7 +166,7 @@ These limits apply only for customers of Basic or higher plans; in other words c
 
 | Limit name | Description | Small (A1) | Medium (A2) | Large (A3)
 | ---------- | ----------- | ---------- | ----------- | ----------
-| Connections | Number of connections across entire VM | 1920 | 3968 | 8064
+| Connections | Number of outbound connections across entire VM | 1920 | 3968 | 8064
 
 #### .NET Threadpool and ASP.NET Settings
 
