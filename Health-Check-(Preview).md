@@ -16,7 +16,7 @@ When an instance is removed from the load balancer rotation, App Service continu
 
 ### Enabling
 
-To enable the feature, open the App Service Resource explorer from the App Service blade in the portal under "Development Tools". The resource explorer will open to the top-level view of your App Service. Expand the "config" section and click the "web" tab. Add an element with the name, `"healthCheckPath"`, and whose value is the path of your application that our service will ping.
+To enable the feature, open the **Resource explorer** from the App Service blade in the portal under **Development Tools**. The resource explorer will open to the top-level view of your App Service. Expand the **config** section and click the **web** tab. Add an element with the name, `"healthCheckPath"`, whose value is the application path that our service should ping.
 
 You must have 2 or more instances for the feature to take effect. 
 
