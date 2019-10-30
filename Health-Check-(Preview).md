@@ -32,7 +32,7 @@ The path must respond within two minutes with a status code between 200 and 299 
 
 If you are using Spring for your Java application, see the [Spring Actuator project](https://dzone.com/articles/spring-boot-actuator-a-complete-guide). Spring Actuator implements a basic `/health` endpoint for your application.
 
-If you are not using Spring or would like to implement your own health check endpoint, an example implementation is shown below:
+If you are not using Spring or would like to implement your own health check endpoint, an example Java implementation is shown below.
 
 ```java
 @RestController
