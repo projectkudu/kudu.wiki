@@ -28,6 +28,30 @@ The health check path should check the critical components of your application. 
 
 The path must respond within two minutes with a status code between 200 and 299 (inclusive). If the path does not respond within two minutes, or returns a status code outside the range, then the instance is considered "unhealthy". Health Check integrates with [Easy Auth](https://docs.microsoft.com/en-us/azure/app-service/overview-authentication-authorization) so our service will be able to ping the endpoint if Easy Auth is enabled. However if you are using your own authentication system, the health check path must be unauthenticated.
 
+#### Java
+
+If you are using Spring for your Java application, see the [Spring Actuator project](https://dzone.com/articles/spring-boot-actuator-a-complete-guide). Spring Actuator implements a basic `/health` endpoint for your application.
+
+If you are not using Spring or would like to implement your own health check endpoint, an example implementation is shown below:
+
+```java
+@RestController
+public class LectureController {
+    
+    //...
+
+    @GetMapping("/health")
+    public ResponseEntity<String> getHealth() {
+        Boolean storageIsAvailable = this.getStorageAvailability();
+        Boolean thirdPartyAPIIsAvailable = this.getAPIAvailability();
+        if (storageIsAvailable && thirdPartyAPIIsAvailable ) {
+            return new ResponseEntity<>("Application and dependent components are OK.", HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>("Application is unhealthy.", HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+```
+
 ### Improving performance
 
 Your unhealthy workers can be removed from the load balancer rotation sooner if your healthcheck path responds immediately to the ping. To do this, your healthcheck path should store a "last known status" that can be immediately returned to the healthcheck request. Once the response is sent, your healthcheck endpoint should check the status of the core components (database, messaging system) and prepare the new status for the following healthcheck ping. 
