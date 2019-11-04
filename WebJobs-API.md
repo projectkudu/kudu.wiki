@@ -307,7 +307,7 @@ The `status` can take the following values:
 - Stopped
 - Aborted
 - Success
-- Failure
+- Failed
 
 
 ### Upload a continuous job as zip ###
