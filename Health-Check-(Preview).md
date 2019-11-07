@@ -10,6 +10,8 @@ When Health Checks are enabled, App Service will ping the provided path. If a su
 
 When an instance is removed from the load balancer rotation, App Service continues to ping the health check endpoint. The site will be returned to the load balancer if a successful response code is received in future pings.
 
+For an instance whose ping failed consecutively for an hour, we will replace that instance with a new one.   If multiple instances are in the same situation, at most one instance will be replaced per hour and maximum 3 instances per day.
+
 ## Usage
 
 **A bug has been identified and fixed for Linux apps. The fix will be released to all Linux apps by the end of October. Until then, the HealthCheck will not report metrics for Linux apps.**
