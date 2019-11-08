@@ -317,13 +317,9 @@ To ensure, REST api calls to update site and siteconfig are completely applied t
 
 ### Disable the generation of bindings in applicationhost.config
 
-**Important: if using the following two settings, make sure to set them equally on all slots**
+**Important: Set this app setting on all slots.**
 
-This can be useful in some scenarios where they can get out of sync.  This is also useful to workaround post-swap site slot restart.
-
-    WEBSITE_SKIP_ALL_BINDINGS_IN_APPHOST_CONFIG=1
-
-In the case of a storage volume failover or reconfiguration, your app is switched over to a standby storage volume. Creating the App Setting below on all slots will prevent your worker process from recycling when the storage infrastructure changes. Do not set this value if you are running a Windows Communication Foundation (WCF) application. If you are not using a WFC application there is no downside to creating this App Setting.  
+In the case of a storage volume failover or reconfiguration, your app is switched over to a standby storage volume. Creating the App Setting below on all slots will prevent your worker process from recycling when the storage infrastructure changes. Do **not** set this value if you are running a Windows Communication Foundation (WCF) application. If you are not using a WFC application there is no downside to creating this App Setting.  
 
     WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG=1
 
