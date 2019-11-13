@@ -39,6 +39,12 @@ This provides the same behavior as the `SCM_SCRIPT_GENERATOR_ARGS=--basic` examp
 
 The default for [zip deployments](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file) is `false`, and for all other deployment methods is `true`.
 
+### ZipDeploy to keep at most last N zip files
+
+Every ZipDeploy, we will keep at most 5 recent zip files.  You can keep more or less by adding below appSettings.   
+
+    SCM_MAX_ZIP_PACKAGE_COUNT=N
+
 ### Take over the whole deployment script
 
 See [[Customizing deployments]] for details. e.g.
