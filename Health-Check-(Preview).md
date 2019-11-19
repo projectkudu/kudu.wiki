@@ -14,8 +14,6 @@ For an instance whose ping failed consecutively for an hour, we will replace tha
 
 ## Usage
 
-**A bug has been identified and fixed for Linux apps. The fix will be released to all Linux apps by the end of October. Until then, the HealthCheck will not report metrics for Linux apps.**
-
 ### Enabling
 
 To enable the feature, open the **Resource explorer** from the App Service blade in the portal under **Development Tools**. The resource explorer will open to the top-level view of your App Service. Expand the **config** section and click the **web** tab. Add an element with the name, `"healthCheckPath"`, whose value is the application path that our service should ping.
@@ -59,6 +57,8 @@ public class LectureController {
 Your unhealthy workers can be removed from the load balancer rotation sooner if your healthcheck path responds immediately to the ping. To do this, your healthcheck path should store a "last known status" that can be immediately returned to the healthcheck request. Once the response is sent, your healthcheck endpoint should check the status of the core components (database, messaging system) and prepare the new status for the following healthcheck ping. 
 
 ## Monitoring and Alerts
+
+> There is a known bug where Linux apps do not report the health check metric.
 
 Once the feature has been turned on, you can visualize the Health Check status of each instance in the Portal by going to **Monitoring** > **Metrics**. In the metrics dropdown list, select "Health Check Status". This will show your healthy instances as a percentage. 
 
