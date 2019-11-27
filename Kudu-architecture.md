@@ -16,7 +16,7 @@ Furthermore, the Kudu site shares the same quotas as the site. That is, the CPU/
 So to summarize, the Kudu services completely relies on the security model of the Azure Web Site runtime, which keeps it both simple and secure.
 
 
-### Authentication model
+### Authentication and Authorization model
 
 One difference between the Kudu service site and the real site is that the Kudu site is authenticated by http basic auth, which by default the real site is not authenticated.
 
@@ -24,6 +24,7 @@ Note that the basic auth happens *before* requests reach the Kudu service, which
 
 As for the real site, it can of course implement any authentication mechanism that it wants, but it is something that it needed to handle through its own logic.
 
+Authorization wise, only users with publishing/deployment permission (such as Contributor RBAC role) can access Kudu.  Those with such permission practically own the sites.  For instance, they can deploy any contents to the site as well as can access all settings (secret or not) required by the site at runtime.   Hence, Kudu UI intentionally does not hide nor obscure any secret settings.   It is considered an advanced debugging tool and all informations would be readily available.
 
 ### Process model
 
