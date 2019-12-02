@@ -1,16 +1,16 @@
 ## Overview
 
-The Health Check feature is used to prevent unhealthy instance(s) from serving requests, thus improving availability.  You can specify the endpoint of your application that represents the health of your web app. The feature will ping the health check path on all instances every 2 minutes. If an instance does not respond within 10 minutes (5 pings), the instance is determined to be "unhealthy" and our service will stop routing requests to it.
+The Health Check feature is used to prevent unhealthy instance(s) from serving requests, thus improving availability. The feature will ping the specified health check path on all instances of your webapp every 2 minutes. If an instance does not respond within 10 minutes (5 pings), the instance is determined to be "unhealthy" and our service will stop routing requests to it.
 
 > This feature is currently in preview. You are welcome to use the feature and provide feedback to Jason\<dot>Freeberg\<at>Microsoft\<dot>com.
 
 ## Behavior
 
-When Health Checks are enabled, App Service will ping the provided path. If a successful response code is not received after 5 pings, the site is considered "unhealthy". All "unhealthy" instances will be removed from the App Service load balancer. App Service will remove instances from the load balancer until there is only 1 instance remaining (see [the roadmap](#roadmap) below) If all instances are found to be "unhealthy", we will not remove the sites from rotation.
+When Health Checks are enabled, App Service will ping the provided path. If a successful response code is not received after 5 pings, the site is considered "unhealthy". All "unhealthy" instances will be removed from the App Service load balancer. App Service will remove instances from the load balancer until there is only 1 instance remaining (see [the roadmap](#roadmap) below) If all instances are found to be "unhealthy", the feature will not remove the instances from the rotation.
 
-When an instance is removed from the load balancer rotation, App Service continues to ping the health check endpoint. The site will be returned to the load balancer if a successful response code is received in future pings.
+When an instance is removed from the load balancer rotation, App Service continues to ping the health check endpoint. The site will be returned to the load balancer once a successful response code is received.
 
-For an instance whose ping failed consecutively for an hour, we will replace that instance with a new one.   If multiple instances are in the same situation, at most one instance will be replaced per hour and maximum 3 instances per day.
+For an instance whose ping failed consecutively for one hour, the service will recycle the instance. At most one instance will be replaced per hour, with a maximum of three instances per day.
 
 ## Usage
 
