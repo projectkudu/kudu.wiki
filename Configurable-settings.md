@@ -329,6 +329,14 @@ In the case of a storage volume failover or reconfiguration, your app is switche
 
     WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG=1
 
+### Swap condition related settings
+
+See [this](https://ruslany.net/2019/06/azure-app-service-deployment-slots-tips-and-tricks/)
+
+    WEBSITE_SWAP_WARMUP_PING_PATH = The path to make the warm up request to. Set this to a URL path that begins with a slash as the value. For example, “/warmup.php”. The default value is /.
+
+    WEBSITE_SWAP_WARMUP_PING_STATUSES = Expected HTTP response codes for the warm-up operation. Set this to a comma-separated list of HTTP status codes. For example: “200,202” . If the returned status code is not in the list, the swap operation will not complete. By default, all response codes are valid.
+
 ### Limit the scaling of function apps
 
 See the WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT setting detailed [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Configuration-Settings) in the Functions wiki.
