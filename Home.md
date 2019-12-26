@@ -5,7 +5,7 @@ Kudu is the engine behind [git deployments in Azure Web Sites](https://www.windo
 * Post to the [Azure Web App forum on MSDN](https://social.msdn.microsoft.com/Forums/azure/en-US/home?forum=windowsazurewebsitespreview)
 * Post an issue in this GitHub project
 * Go to the [Kudu room on JabbR](http://jabbr.net/#/rooms/kudu)
-* Ping [@davidebbo](https://twitter.com/davidebbo) or [@suwat_ch](https://twitter.com/suwat_ch) on Twitter
+* Ping [@suwat_ch](https://twitter.com/suwat_ch) on Twitter
 
 
 ## Using git in Azure Web Sites
