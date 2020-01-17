@@ -216,9 +216,15 @@ https://github.com/Azure/app-service-announcements/issues/84
 
     WEBSITE_PRIVATE_EXTENSIONS=0
 
+### Disable site extension versions from slot specific
+
+By default the versions for site extensions are specific to each slot. This prevents unanticipated application behavior due to changing extension versions after a swap. If you want the extension versions to swap as well, create the application setting below on all slots.
+
+    WEBSITES_OVERRIDE_STICKY_EXTENSION_VERSIONS=1
+
 ### Load certificates in the Web App
 
-See [this post](https://azure.microsoft.com/en-us/blog/using-certificates-in-azure-websites-applications/) for details. First, the certs must be uploaded to the App Service Plan. Than App settings need to be set:
+See [this post](https://azure.microsoft.com/en-us/blog/using-certificates-in-azure-websites-applications/) for details. First, the certs must be uploaded to the App Service Plan. Then App settings need to be set:
 
     WEBSITE_LOAD_CERTIFICATES=*
 
