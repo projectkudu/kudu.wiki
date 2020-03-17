@@ -4,3 +4,6 @@ We currently support enable client cert authentication as well as exclusion path
 
 ## How-to
 
+At the time of this wiki, there is no azure portal support for the feature.  However, one can use [resource explorer](https://resources.azure.com/) to set the enable **clientCertEnabled** and adjust **clientCertMode** (available options: **Required** or **Optional**) accordingly.
+
+![image](https://user-images.githubusercontent.com/1088218/76818688-76f0d600-67c3-11ea-938d-c6be93b41f4f.png)
