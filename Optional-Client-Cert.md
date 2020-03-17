@@ -4,5 +4,3 @@ We currently support enable client cert authentication as well as exclusion path
 
 ## How-to
 
-
-
