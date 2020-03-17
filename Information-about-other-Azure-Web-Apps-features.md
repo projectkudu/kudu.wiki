@@ -8,3 +8,4 @@
 * [[MySQL in-app]]
 * [[ResourceGroup VS. WebSpace]]
 * [[Health Check (Preview)]]
+* [[Optional Client Cert]]
