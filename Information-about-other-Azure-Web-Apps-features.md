@@ -7,5 +7,6 @@
 * [[Admin site]]
 * [[MySQL in-app]]
 * [[ResourceGroup VS. WebSpace]]
+* [[MSDeploy VS. ZipDeploy]]
 * [[Health Check (Preview)]]
 * [[Optional Client Cert]]
