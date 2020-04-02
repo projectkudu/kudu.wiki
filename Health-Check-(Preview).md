@@ -118,12 +118,3 @@ ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.
 ```
 ARMClient.exe GET "/subscriptions/{sub}/resourceGroups/{rg}/providers/Microsoft.Web/sites/{site}/providers/microsoft.Insights/metrics?api-version=2018-01-01&metricnames=HealthCheckStatus&$filter=Instance eq 'RD00155D82AC9D'"
 ```
-
-## Roadmap
-
-This feature is currently in preview. We plan to support the following scenarios in future milestones.
-
-- Allow users to specify a lower limit of instances to be kept in rotation
-- Alerts and monitoring when instances are added to or removed from the rotation
-- Unhealthy instances will be replaced with new one. (There will be limit on number of worker replacement per hour and per day.)
-  - In the meantime, users are advised to incorporate an auto-heal to try to recover the instance
