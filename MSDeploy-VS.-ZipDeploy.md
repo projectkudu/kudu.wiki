@@ -8,7 +8,7 @@ MSDeploy has been there since IIS and it has many options not only to simply unz
 ZipDeploy (as name stated) is intended for xcopy or ftp style deployment.  It takes unzip the artifacts and lay them out exactly to **d:\home\site\wwwroot**.  You can use any tooling (such as one coming with Windows) to zip your content.
 
 ## ARM Template support
-Both deployment supported by ARM template (just different extension name) – samples below.
+Both deployments supported by ARM template (just different extension name) – samples below.   
 
 ```json
         {
@@ -31,3 +31,5 @@ Both deployment supported by ARM template (just different extension name) – sa
           }
         }
 ```
+
+**Note**: ARM does not support stream content; meaning, one cannot upload local content directly to WebApp via ARM.  Instead, the content needs to be out-of-band upload to a service (such as Azure Storage) which subsequently allows access to http(s).  Then, configure the **packageUri** with the content URL with ARM template.  
