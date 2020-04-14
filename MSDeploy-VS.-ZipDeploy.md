@@ -7,6 +7,8 @@ MSDeploy has been there since IIS and it has many options not only to simply unz
 ## ZipDeploy 
 ZipDeploy (as name stated) is intended for xcopy or ftp style deployment.  It takes unzip the artifacts and lay them out exactly to **d:\home\site\wwwroot**.  You can use any tooling (such as one coming with Windows) to zip your content.
 
+To allow Zip package deployed with ZipDeploy to mount as virtual filesystem directly without deflating or extracting, do set WEBSITE_RUN_FROM_PACKAGE=1.  This setting does **not** work with MSDeploy.
+
 ## ARM Template support
 Both deployments supported by ARM template (just different extension name) – samples below.   
 
