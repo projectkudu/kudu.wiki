@@ -1,4 +1,4 @@
-# [**the feature availability is delayed till end of April'20**]
+# [**the feature availability is delayed till May 15, 2020**]
 
 ## Overview
 
