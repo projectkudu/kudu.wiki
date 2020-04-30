@@ -1,4 +1,4 @@
-In some cases, during deployment using either Kudu/git or msdeploy (e.g. Visual Studio), you can run into errors related to files being in use.
+In some cases, during deployment using either Kudu/git or msdeploy, you can run into errors related to files being in use (ERROR_FILE_IN_USE).
 
 Generally, the strategy to use to investigate is to answer some basic questions:
 
@@ -12,9 +12,13 @@ The Kudu process explorer can be useful here. To access it, [go to Kudu](https:/
 
 Looking at the process list, you may already be able to guess which one is likely to lock the file. You can try clicking 'Find Handle' at the top and searching for the file name. Note that this will not include loaded DLLs.
 
-You can also right click on a process and choose Properties.  From here, you can get a list of both loaded modules (typically DLLs), and file handles.
+You can also right click on a process and choose Properties.  From here, you can get a list of both loaded modules (typically DLLs), and file handles.   For multiple instances, since any instance can lock the file, you will need to iterate Kudu instances from dropdown and check.
 
 ## Preventing files from being locked
+
+### Safe deployment using Slot
+
+If you care about your user experiences, you should avoid deploy artifacts to non-production slot, verify and perform the swap.  They all can be done in a single ARM template.   See [this](https://azure.github.io/AppService/2019/10/02/Swap-slots-with-arm-templates.html) for more information.  
 
 ### Run from a package
 
