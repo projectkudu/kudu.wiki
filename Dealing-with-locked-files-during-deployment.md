@@ -33,6 +33,19 @@ Note that if you stop the app from the portal, only the main site stops (see [he
 
 msdeploy support an [App Offline mode](https://stackoverflow.com/questions/1153449/asp-net-2-0-how-to-use-app-offline-htm), which causes it to create a file called `App_Offline.htm` in the web root folder (e.g. wwwroot) during the deployment.
 
+For ARM template, set `appOffline: true`.
+
+```json
+{
+  "apiVersion": "2016-08-01",
+  "name": "MSDeploy",
+  "type": "Extensions",
+  "properties": {
+    "packageUri": "https://storage.blob.core.windows.net/artifacts/package.zip",
+    "appOffline": true
+  }
+```  
+
 Why does this help? Because both ASP.NET and ASP.NET Core know how to listen for the appearance of this file, and shut themselves down. This causes all resources to be unloaded, which normally unlock all files.
 
 The downside of course is that your site is unavailable during the deployment. This can be avoided by relying on a Staging slot instead of deploying straight to Production.
