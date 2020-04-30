@@ -18,7 +18,7 @@ You can also right click on a process and choose Properties.  From here, you can
 
 ### Safe deployment using Slot
 
-If you are extremely concern about user experiences (avoiding downtime), you should avoid deploy artifacts to live production slot.   Instead, you should always deploy to slot, verify and perform the swap.  They all can be done in a single ARM template.   See [this](https://azure.github.io/AppService/2019/10/02/Swap-slots-with-arm-templates.html) for more information.  
+If you want to avoid downtime during deployment, you should avoid deploy artifacts directly to live production slot.   Instead, you should always deploy to slot, verify and perform the swap.  They all can be done in a single ARM template.   See [this](https://azure.github.io/AppService/2019/10/02/Swap-slots-with-arm-templates.html) for more information.  
 
 ### Run from a package
 
