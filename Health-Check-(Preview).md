@@ -24,7 +24,7 @@ You must have 2 or more instances for the feature to take effect.
 
 ### Disabling
 
-To disable the feature, follow the instructions above to find the "healthCheckPath" element. Set its value to an empty string (`""`) and click "PATCH" at the top.
+To disable the feature, follow the instructions above to find the "healthCheckPath" element. Set its value to an empty string (`""`) and click "PATCH" at the top. After clicking PATCH, the property value will return to `null`.
 
 ### The Health Check Path
 
