@@ -6,11 +6,11 @@ The Health Check feature is used to prevent unhealthy instance(s) from serving r
 
 ## Behavior
 
-When Health Checks are enabled, App Service will ping the provided path. If a successful response code is not received after 5 pings, the site is considered "unhealthy". All "unhealthy" instances will be removed from the App Service load balancer. App Service will remove instances from the load balancer until there is only 1 instance remaining (see [the roadmap](#roadmap) below) If all instances are found to be "unhealthy", the feature will not remove the instances from the rotation.
+When Health Checks are enabled, App Service will ping the provided path. If a successful response code is not received after 5 pings, the instance is considered "unhealthy".  
 
-When an instance is removed from the load balancer rotation, App Service continues to ping the health check endpoint. The site will be returned to the load balancer once a successful response code is received.
+Unhealthy instance(s) will be excluded from the load balancer.  During such time, due to reduced number of instances, remaining healthy ones may experience increasing loads.  To avoid overwhelming healthy instances, **at most half of instances may be excluded**.  For example, if an ASP (app service plan) is configured for 4 instances and 3 of which are unhealthy, we will exclude at most 2 unhealthy.  The other 2 instances (1 healthy and 1 unhealthy) will continue to receive the load.   For worst case scenario where all are unhealthy, none will be excluded.   
 
-For an instance whose ping failed consecutively for one hour, the service will recycle the instance. At most one instance will be replaced per hour, with a maximum of three instances per day.
+If instance continues to be unhealthy for 1 hour, it will be replaced with new instance.  At most one instance will be replaced per hour, with a maximum of three instances per day per App Service Plan.
 
 ## Usage
 
