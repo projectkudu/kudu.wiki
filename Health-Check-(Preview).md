@@ -1,6 +1,6 @@
 ## Overview
 
-The Health Check feature is used to prevent unhealthy instance(s) from serving requests, thus improving availability. The feature will ping the specified health check path on all instances of your webapp every 2 minutes. If an instance does not respond within 10 minutes (5 pings), the instance is determined to be "unhealthy" and our service will stop routing requests to it. This documentation applies to App Service and App Service Environments. 
+The Health Check feature is used to prevent unhealthy instance(s) from serving requests, thus improving availability. The feature will ping the specified health check path on all instances of your webapp every 2 minutes.  The instance is considered healthy if it responds within 2 minutes with 200-299 status code.  If an instance does not respond accordingly and consecutively after 5 pings, the instance is considered "unhealthy" and our service will stop routing requests to it. This documentation applies to App Service and App Service Environments. 
 
 > This feature is recommended by Azure support to increase your deployment's resiliency.
 
