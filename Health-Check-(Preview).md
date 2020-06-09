@@ -60,6 +60,12 @@ public class LectureController {
 
 Your unhealthy workers can be removed from the load balancer rotation sooner if your healthcheck path responds immediately to the ping. To do this, your healthcheck path should store a "last known status" that can be immediately returned to the healthcheck request. Once the response is sent, your healthcheck endpoint should check the status of the core components (database, messaging system) and prepare the new status for the following healthcheck ping. 
 
+## Securing the Endpoint
+
+Development teams at large enterprises often need to adhere to security requirements for their exposed APIs. To secure the healthcheck endpoint, you should first use features such as [IP restrictions](https://docs.microsoft.com/en-us/azure/app-service/app-service-ip-restrictions#adding-ip-address-rules), [client certificates](https://docs.microsoft.com/en-us/azure/app-service/app-service-web-configure-tls-mutual-auth#enable-client-certificates), or a Virtual Network to restrict access to the entire application. At enterprises with such security requirements, you are likely already using one or more of these features.
+
+You can secure the healthcheck endpoint itself by requiring that the `User-Agent` of the incoming request matches `ReadyForRequest/1.0+(HealthCheck)`. The `User-Agent` cannot be spoofed, since the request was already validated by the prior security features.
+
 ## Monitoring and Alerts
 
 > There is a known bug where Linux apps do not report the health check metric.
