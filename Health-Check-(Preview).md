@@ -40,15 +40,13 @@ If you are not using Spring or would like to implement your own health check end
 
 ```java
 @RestController
-public class LectureController {
+public class Controller {
     
-    //...
-
     @GetMapping("/health")
     public ResponseEntity<String> getHealth() {
         Boolean storageIsAvailable = this.getStorageAvailability();
         Boolean thirdPartyAPIIsAvailable = this.getAPIAvailability();
-        if (storageIsAvailable && thirdPartyAPIIsAvailable ) {
+        if (storageIsAvailable && thirdPartyAPIIsAvailable) {
             return new ResponseEntity<>("Application and dependent components are OK.", HttpStatus.OK);
         } else {
             return new ResponseEntity<>("Application is unhealthy.", HttpStatus.INTERNAL_SERVER_ERROR);
