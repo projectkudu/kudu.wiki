@@ -66,7 +66,7 @@ You can secure the healthcheck endpoint itself by requiring that the `User-Agent
 
 ## Monitoring and Alerts
 
-> There is a known issue where Azure Monitor Alerts for the Healthcheck metric may be triggered on by false positive. We have identified the cause and will release a patch in an upcoming release.
+> There is a known issue where Azure Monitor Alerts for the Healthcheck metric may be triggered even if there is no change in the metric's value. We have identified the cause and will release a patch in an upcoming release.
 
 Once the feature has been turned on, you can visualize the Health Check status of each instance in the Portal by going to **Monitoring** > **Metrics**. In the metrics dropdown list, select "Health Check Status". This will show your healthy instances as a percentage. 
 
