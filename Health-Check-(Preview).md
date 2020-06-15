@@ -16,7 +16,7 @@ If instance continues to be unhealthy for 1 hour, it will be replaced with new i
 
 ### Enabling
 
-To enable the feature, open the **Resource explorer** from the App Service blade in the portal under **Development Tools**. The resource explorer will open to the top-level view of your App Service. Expand the **config** section and click the **web** tab. Find the element named `"healthCheckPath"`, set its value to the health path of your application. For example, `"/health/"`, `"/api/health/"`, or `"/status/"`.
+To enable the feature, open the [**Resource explorer**](https://resources.azure.com/). The resource explorer will open to the top-level view of your Azure Resources. Use the left-side toolbar to drill-down to your web app. Expand the **config** section of the web app and click the **web** tab. Find the element named `"healthCheckPath"`, set its value to the health path of your application. For example, `"/health/"`, `"/api/health/"`, or `"/status/"`.
 
 You must have 2 or more instances for the feature to take effect. 
 
