@@ -32,6 +32,8 @@ The health check path should check the critical components of your application. 
 
 The path must respond within two minutes with a status code between 200 and 299 (inclusive). If the path does not respond within two minutes, or returns a status code outside the range, then the instance is considered "unhealthy". Health Check integrates with [Easy Auth](https://docs.microsoft.com/en-us/azure/app-service/overview-authentication-authorization) so our service will be able to ping the endpoint if Easy Auth is enabled. **If you are using your own authentication system, the health check path must allow http anonymous access**.
 
+As of June 2020, the health check path must be **http** only. An upcoming update will support http**s** routes.
+ 
 #### Java
 
 If you are using Spring for your Java application, see the [Spring Actuator project](https://dzone.com/articles/spring-boot-actuator-a-complete-guide). Spring Actuator implements a basic `/health` endpoint for your application.
@@ -71,16 +73,6 @@ You can secure the healthcheck endpoint itself by requiring that the `User-Agent
 Once the feature has been turned on, you can visualize the Health Check status of each instance in the Portal by going to **Monitoring** > **Metrics**. In the metrics dropdown list, select "Health Check Status". This will show your healthy instances as a percentage. 
 
 ![Health Check Visualization](https://i.imgur.com/JeAsEiR.png)
-
-### Show Status by Instance
-
-If your web app has been scaled out, you can show the statuses for each instance. Click **Apply Splitting** > **Instance**.
-
-![Split health check statuses](https://i.imgur.com/T3b4iw9.png)
-
-This will show the statuses for each instance on the graph. The instance IDs are shown on the bottom left.
-
-![Instance IDs on bottom left](https://i.imgur.com/NYfd3bk.png)
 
 ### Create an Alert
 
