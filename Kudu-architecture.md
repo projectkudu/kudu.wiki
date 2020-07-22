@@ -11,7 +11,7 @@ The Kudu site runs in the same sandbox as the real site. This has some important
 
 First, the Kudu site cannot do anything that the site itself wouldn't be able to do. This is very important, because as part of building/deploying an app, arbitrary user code can run (e.g. msbuild custom code, etc...). But being in the same sandbox as the site, the only thing it can harm is the site itself.
 
-Second, vice versa is also true.  The kudu can do and access anything the the site itself can and has access to.   For instance, kudu can access all app settings, secrets, certificates used by the site.   It can also access process memory of the site.
+Second, vice versa is also true.  The kudu can do and access anything the site itself can and has access to.   For instance, kudu can access all app settings, secrets, certificates used by the site.   It can also access process memory of the site.
 
 Furthermore, the Kudu site shares the same quotas as the site. That is, the CPU/RAM/Disk used by the Kudu service is counted toward the site's quota. This makes sense, as it prevents a bad build process from using more resources than it should. In normal situations, the build process should not hurt the site quotas in any measurable way, but if it starts doing bad things, it will get blocked in the exact same way as if the site itself tried to do those things.
 
