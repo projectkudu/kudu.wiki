@@ -9,7 +9,7 @@ Furthermore, the Kudu site itself runs as an Azure web site, albeit a somewhat s
 
 The Kudu site runs in the same sandbox as the real site. This has some important implications.
 
-First, the Kudu site cannot do anything that the site itself wouldn't be able to do itself. This is very important, because as part of building/deploying an app, arbitrary user code can run (e.g. msbuild custom code, etc...). But being in the same sandbox as the site, the only thing it can harm is the site itself.
+First, the Kudu site cannot do anything that the site itself wouldn't be able to do. This is very important, because as part of building/deploying an app, arbitrary user code can run (e.g. msbuild custom code, etc...). But being in the same sandbox as the site, the only thing it can harm is the site itself.
 
 Second, vice versa is also true.  The kudu can do and access anything the the site itself can and has access to.   For instance, kudu can access all app settings, secrets, certificates used by the site.   It can also access process memory of the site.
 
