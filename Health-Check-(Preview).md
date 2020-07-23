@@ -32,8 +32,8 @@ The health check path should check the critical components of your application. 
 
 The path must respond within two minutes with a status code between 200 and 299 (inclusive). If the path does not respond within two minutes, or returns a status code outside the range, then the instance is considered "unhealthy". Health Check integrates with [Easy Auth](https://docs.microsoft.com/en-us/azure/app-service/overview-authentication-authorization) so our service will be able to ping the endpoint if Easy Auth is enabled. **If you are using your own authentication system, the health check path must allow http anonymous access**.
 
-As of June 2020, the health check path must be **http** only. An upcoming update will support http**s** routes.
- 
+If the site has HTTP**S** enabled, then the healthcheck will honor HTTP**S** and send the request using that protocol.
+
 #### Java
 
 If you are using Spring for your Java application, see the [Spring Actuator project](https://dzone.com/articles/spring-boot-actuator-a-complete-guide). Spring Actuator implements a basic `/health` endpoint for your application.
