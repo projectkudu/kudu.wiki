@@ -31,7 +31,9 @@ There are two sites for a given Web App:
 - The main site where your app (or functions) normally run
 - The 'scm' site, where Kudu, WebJobs and msdeploy run 
 
-Note that if you stop the app from the portal, only the main site stops (see [here](https://github.com/projectkudu/kudu/wiki/Full-stopping-a-Web-App) for details). This is good news, because assuming the files are locked by the main site and not the scm site (often the case), you can stop the site and still deploy via Kudu or msdeploy, since they run on the scm site.
+**Note:** If you are doing ARM template, you can also stop before and start after the deployment.   Stop/Start is simply update site with different state - see [this](https://github.com/projectKudu/ARMClient/wiki/Site-Apis#stop-site).
+
+**Note:** if you stop the app from the portal, only the main site stops (see [here](https://github.com/projectkudu/kudu/wiki/Full-stopping-a-Web-App) for details). This is good news, because assuming the files are locked by the main site and not the scm site (often the case), you can stop the site and still deploy via Kudu or msdeploy, since they run on the scm site.
 
 ### For msdeploy, try enabling 'App Offline'
 
