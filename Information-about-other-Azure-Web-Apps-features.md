@@ -10,4 +10,4 @@
 * [[MSDeploy VS. ZipDeploy]]
 * [[Health Check (Preview)]]
 * [[Optional Client Cert]]
-* [[Best practice X509Certificate2]]
+* [[Best X509Certificate2 Practices]]
