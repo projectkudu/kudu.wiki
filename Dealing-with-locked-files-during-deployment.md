@@ -16,6 +16,11 @@ You can also right click on a process and choose Properties.  From here, you can
 
 ## Preventing files from being locked
 
+### Specify ReadOnly application
+
+Most application contents are, after deployment, read-only in nature.   Meaning, the deployed contents contains all artifacts needed for application to run and the running application does not self-modify its own artifacts (eg. replace with newer binaries).   All updates can only be done with deployment.   Then, you can declare your application is read-only by adding appSettings `WEBSITE_READONLY_APP=1`.  This is common for ASP.NET application.   The setting will ensure the file will never be locked.          
+
+
 ### Safe deployment using Slot
 
 If you want to avoid downtime during deployment, you should avoid deploy artifacts directly to live production slot.   Instead, you should always deploy to slot, verify and perform the swap.  They all can be done in a single ARM template.   See [this](https://azure.github.io/AppService/2019/10/02/Swap-slots-with-arm-templates.html) for more information.  
