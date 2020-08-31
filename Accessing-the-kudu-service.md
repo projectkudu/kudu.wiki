@@ -20,3 +20,8 @@ The root of the Kudu service has links to various things that can be done from t
 - Launch the [[diagnostic console|Kudu-console]]
 - See info about the runtime environment
 - Navigate the REST API
+
+
+## Security
+
+Ones with Kudu access are ones owning the site.  To expand, they can deploy any codes (good or malicious) to and has access to any secret settings of the site (eg. KeyVault, SQL and Storage credentials, Private Certificates, etc.).   In Azure, only those with Contributor / Owner access (to be exact, with `microsoft.web/sites/publish/action` or, for slot, `microsoft.web/sites/slots/publish/action`) will have access to Kudu (SCM).       
