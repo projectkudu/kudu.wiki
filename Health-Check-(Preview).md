@@ -1,3 +1,9 @@
+## **[Health Check is now Generally Available](https://azure.github.io/AppService/2020/08/24/healthcheck-on-app-service.html). Please see [the official documentation](https://docs.microsoft.com/en-us/azure/azure-monitor/platform/autoscale-get-started#route-traffic-to-healthy-instances-app-service) for more information.**
+
+This article is out-of-date and will be removed soon.
+
+---
+
 ## Overview
 
 The Health Check feature is used to prevent unhealthy instance(s) from serving requests, thus improving availability. The feature will ping the specified health check path on all instances of your webapp every 2 minutes.  The instance is considered healthy if it responds within 2 minutes with 200-299 status code.  If an instance does not respond accordingly and consecutively after 5 pings, the instance is considered "unhealthy" and our service will stop routing requests to it. This documentation applies to App Service and App Service Environments. 
