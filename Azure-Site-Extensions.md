@@ -126,9 +126,9 @@ There are a set of environment variables passed to the XDT to assist in locating
 * `XDT_EXTENSIONPATH` is the version specific extension physical path
 * `HOME` is the site root path
 
-## Site Extension Gallery
+## Publish Site Extension to Nuget Gallery
 
-Site extensions can be shared with others using the Site Extensions gallery. See [this post](http://azure.microsoft.com/blog/2014/06/20/azure-web-sites-extensions/) for more information.
+Once you have produced nupkg (nuget package), you can publish to https://www.nuget.org/ which will make it available to App Services.  You should be able to see it on the SCM's Site Extensions tab.   To install, you could simply use the SCM Site Extension UI, [SCM REST api](https://github.com/projectkudu/kudu/wiki/REST-API#siteextensions) or [Azure Resource Manager](https://github.com/projectkudu/ARMClient/wiki/Site-Extensions).
 
 ### Updating for site extensions
 You can add the ability for your site extensions to auto-update when you publish a new version. See [here](https://github.com/projectkudu/SiteExtensionUpdater) for more details.
