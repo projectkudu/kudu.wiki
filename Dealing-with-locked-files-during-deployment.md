@@ -6,6 +6,10 @@ Generally, the strategy to use to investigate is to answer some basic questions:
 - what is causing the file to be locked
 - what can you do to avoid having it be locked? 
 
+## Determining MSDeploy vs. ZipDeploy
+
+Ensure you are using the right mechanism in deployment.  See [this](https://github.com/projectkudu/kudu/wiki/MSDeploy-VS.-ZipDeploy).  Often times, you want to use ZipDeploy (literally extract Zip content to your App Service) unless your package is created specifically by MSDeploy tool.
+
 ## Determining what's causing the file to be locked
 
 The Kudu process explorer can be useful here. To access it, [go to Kudu](https://github.com/projectkudu/kudu/wiki/Kudu-console), and click on Process Explorer in the top bar.
