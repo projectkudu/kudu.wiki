@@ -1,6 +1,6 @@
 ## Overview
 
-When using X509Certificate2 in App Services, there are some best practices to avoid issues with Private Key file (eg. dreaded Keyset not found) or leaking user profiles disk spaces.  For starter, this [Seven tips for working with X.509 certificates in .NET](http://paulstovell.com/blog/x509certificate2) provides a good read on how it works on .NET.
+When using X509Certificate2 in App Services, there are some best practices to avoid issues with Private Key file (eg. dreaded Keyset not found) or leaking user profiles disk spaces (eg. not enough space on the disk).  For starter, this [Seven tips for working with X.509 certificates in .NET](http://paulstovell.com/blog/x509certificate2) provides a good read on how it works on .NET.
 
 ### Private key are stored in User Profile folder
 
@@ -14,5 +14,5 @@ Given one file is associated with X509Certificate2 instance, one instance per ce
 
 ### Don't load direct from a byte array
 
-See Tip # 5 on [this link](https://paulstovell.com/x509certificate2/).
+This is common when loading the cert from KeyVault.  See Tip # 5 on [this link](https://paulstovell.com/x509certificate2/).
     
