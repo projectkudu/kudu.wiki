@@ -5,7 +5,7 @@ These are two common ways to deploy your application given zipped artifact; **MS
 MSDeploy has been there since IIS and it has many options not only to simply unzip and lay out the artifacts; but also configure various IIS and web configurations.  One requires **VS or MSDeploy tooling** to generate MSDeploy zip package.   If you are using other tooling such as typical zip tool, the MSDeploy may not understand whe content resulting in unintelligible error such as **certain directory not found** or **create file operation failed**.  The content in the zip is usually **not** the same as the outcome on **d:\home\site\wwwroot**.
 
 ## ZipDeploy 
-ZipDeploy (as name stated) is intended for xcopy or ftp style deployment.  It takes unzip the artifacts and lay them out exactly to **d:\home\site\wwwroot**.  You can use any tooling (such as one coming with Windows) to zip your content.
+ZipDeploy (as name stated) is intended for xcopy or ftp style deployment.  It unzips the artifacts and lay them out exactly to **d:\home\site\wwwroot**.  You can use any tooling (such as one coming with Windows) to zip your content.
 
 By default, the Zip package will be deflated to **d:\home\site\wwwroot** as is.   Optionally, to allow Zip package deployed with ZipDeploy to mount as virtual filesystem directly without deflating or extracting, do set appSettings WEBSITE_RUN_FROM_PACKAGE=1.  `This setting does **not** work with MSDeploy.`
 
