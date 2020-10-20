@@ -1,3 +1,8 @@
+### SiteExtension installation timeout in China region
+
+By default, Kudu is using nuget V2 api version and, unfortunately, nuget does not have services replicated in the China region leading connectivity issue and timeout.  The mitigation is to configure SCM to use nuget V3 api version by adding appSettings `SCM_SITEEXTENSIONS_FEED_URL = https://api.nuget.org/v3/index.json` to the App Service. 
+ 
+
 ### New Roslyn based compiler maxes out CPU, slowing down everything
 
 Recently, we updated the .NET build process to use the new VS 2015 toolset. The primary reason is to give access to new C# 6 compiler features like string interpolation.
