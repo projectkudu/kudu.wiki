@@ -4,7 +4,7 @@ There are three main types of files that an Azure Web App can deal with
 
 ### Persisted files
 
-This is what you can view as your web site's files. They follow a structure described [[here|File structure on azure]]. They are rooted in `d:\home`, which can also be found using the `%HOME%` environment variable. For App Service on Linux and Web app for Containers, persistent storage is rooted in `/home`.
+This is what you can view as your web site's files. They follow a structure described [[here|File structure on azure]]. They are rooted in `%HOME%` directory. For App Service on Linux and Web app for Containers, persistent storage is rooted in `/home`.
 
 These files are persistent, meaning that you can rely on them staying there until you do something to change them. Also, they are shared between all instances of your site (when you scale it up to multiple instances). Internally, the way this works is that they are stored in Azure Storage instead of living on the local file system.
 
@@ -15,8 +15,8 @@ Free and Shared sites get 1GB of space, Basic sites get 10GB, and Standard sites
 
 A number of common Windows locations are using temporary storage on the local machine. For instance
 
-- `%APPDATA%` points to something like `D:\local\AppData`.
-- `%TMP%` goes to `D:\local\Temp`.
+- `%APPDATA%` points to something like `%SYSTEMDRIVE%\local\AppData`.
+- `%TMP%` goes to `%SYSTEMDRIVE%\local\Temp`.
 
 Unlike Persisted files, these files are not shared among site instances. Also, you cannot rely on them staying there. For instance, if you restart a web app, you'll find that all of these folders get reset to their original state.
 
