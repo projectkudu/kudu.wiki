@@ -123,13 +123,13 @@ is often irrelevant, as it only applies if the process refuses to shut down on i
 
 ### Soft vs Hard shutdowns
 
-There are several scenarios that can trigger a WebJobs shutdown. In some cases, it is possible to extend to shut down period indefinitely (soft), while in others it is limited to at most 30 seconds (hard). What determines whether a shutdown is 'hard' is whether the Web App itself needs to restart.
+There are several scenarios that can trigger a WebJobs shutdown. In some cases, it is possible to extend to shut down period indefinitely (soft), while in others it is limited (see Hard shutdowns below). What determines whether a shutdown is 'hard' is whether the Web App itself needs to restart.
 
 Hard shutdowns:
 
-- The Web App is restarted
-- The VM the Web App lives on needs to be upgraded, and the Web App needs to be moved to a different VM
-- The App Service Plan's instance count was reduced and some VMs need to be removed
+- The Web App is restarted and the shutdown time limit is 30s.
+- The VM the Web App lives on needs to be upgraded, and the Web App needs to be moved to a different VM and the shutdown time limit is 3 mins.
+- The App Service Plan's instance count was reduced and some VMs need to be removed and the shutdown time limit is 3 mins.
 
 Soft shutdowns:
 
