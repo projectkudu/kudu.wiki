@@ -6,7 +6,7 @@ When using X509Certificate2 in App Services, there are some best practices to av
 
 X509Certificate2 with private key is always stored in User Profile file.   An App Service will need to have AppSettings WEBSITE_LOAD_USER_PROFILE = 1.   The equivalent settings which will enable User Profile indirectly is WEBSITE_LOAD_CERTIFICATES = * or <thumbprints>.
 
-The X509KeyStorageFlags.UserKeySet flag should be used in constructor or during import.  One private key container file C:\Users\<Site>\AppData\Roaming\Microsoft\Crypto\RSA\<SID>\<KeyContainer> will be created/associated with X509Certificate2 instance.   The file is deleted when X509Certificate2 disposal or GC-ed.
+The X509KeyStorageFlags.UserKeySet flag should be used in constructor or during import.  One private key container file C:\Users\\\<Site>\AppData\Roaming\Microsoft\Crypto\RSA\\\<SID>\\\<KeyContainer> will be created/associated with X509Certificate2 instance.   The file is deleted when X509Certificate2 disposal or GC-ed.   Often times, application keeps creating this object without proper dispose leading C:\Users\\\<Site> out of disk space.  
 
 ### Cache and reuse X509Certificate2
 
