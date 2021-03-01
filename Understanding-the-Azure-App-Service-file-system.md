@@ -17,6 +17,7 @@ A number of common Windows locations are using temporary storage on the local ma
 
 - `%APPDATA%` points to something like `%SYSTEMDRIVE%\local\AppData`.
 - `%TMP%` goes to `%SYSTEMDRIVE%\local\Temp`.
+- `%SYSTEMDRIVE%\local\DynamicCache` for [dynamic cache](https://github.com/projectkudu/kudu/wiki/Configurable-settings#turning-on-the-dynamic-cache-feature)
 
 Unlike Persisted files, these files are not shared among site instances. Also, you cannot rely on them staying there. For instance, if you restart a web app, you'll find that all of these folders get reset to their original state.
 
