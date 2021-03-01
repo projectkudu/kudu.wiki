@@ -192,7 +192,7 @@ Also, the size of the cache can be changed. The default is 1GB (1000MB). The fol
 
 > By default, Dynamic Cache is turned on in App Service and the WEBSITE_DYNAMIC_CACHE is 1.
 
-Due to network file shared nature to allow multiple instance access, the dynamic cache improves performance by caching the recently accessed files locally on an instance.  Cache is invalidated when file is modified.  The cache location is `%SYSTEMDRIVE%\local\dynamiccache` (same `%SYSTEMDRIVE%\local` quota is applied).  
+Due to network file shared nature to allow multiple instance access, the dynamic cache improves performance by caching the recently accessed files locally on an instance.  Cache is invalidated when file is modified.  The cache location is `%SYSTEMDRIVE%\local\DynamicCache` (same `%SYSTEMDRIVE%\local` quota is applied).  
 
 Full content caching: caches both file content and directory/file metadata (timestamps, size, directory content):
 
