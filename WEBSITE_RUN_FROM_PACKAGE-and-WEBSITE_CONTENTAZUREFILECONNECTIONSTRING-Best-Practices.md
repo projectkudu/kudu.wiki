@@ -8,7 +8,7 @@ This switches from App Service file system to user's provided Azure Files - comm
 Instead of typical file layout, all artifacts are kept in one zip file.  This zip file is virtualized as a typical file system to the web apps.  This setting alters both deployment (ZipDeploy) behavior to keep the deployed zip file as is (no extracting) and runtime (the zip file virtualization).   The advantage is a faster, more reliable and more atomic deployment (no partial files being changed during runtime, no file locked or in use issue).
 
 # Best Practice
-It is strongly recommended that this setting **to be set at web app creation and immutable thru out the lifetime of a web app**.  In fact, there is no scenario that one would need to change this setting occasionally.  Changing this will cause the deployment and app to behavior incorrectly and definitely downtime - think of it as swapping a hard drive while a computer is running.
+It is strongly recommended that this setting **to be set at web app creation and immutable thru out the lifetime of a web app**.  In fact, there is no scenario that one would need to change this setting occasionally.  Changing this will cause the deployment and app to behavior incorrectly, definitely downtime and data loss perception (files are not where I think they are) - think of it as swapping a hard drive while a computer is running.
 
 # Common Pitfall
 
