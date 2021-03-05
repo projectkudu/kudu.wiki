@@ -16,7 +16,7 @@ This switches from App Service file system to user's provided Azure Files - comm
 
 
 # Best Practice
-It is strongly recommended that this setting **to be set at app creation time and immutable thru out the lifetime of a web app**.  In fact, there is no scenario that one would need to change this setting occasionally or especially during deployment.  Modifying this will cause the deployment and app runtime to behavior incorrectly, guaranteed downtime and data loss perception (deployed files are not where they are expected) - imagine swapping a hard drive while installing a software to a computer.
+It is strongly recommended that this setting **to be set at app creation time and immutable thru out the lifetime of an app**.  In fact, there is no scenario that one would need to change this setting occasionally or especially during deployment.  Modifying this will cause the deployment and app runtime to behavior incorrectly, guaranteed downtime and data loss perception (deployed files are not where they are expected) - imagine swapping a hard drive while installing a software to a computer.
 
 # Common Pitfall
 Most of the times, the users don't switch this intentionally but rather by mistake due to the nature of AppSettings api.  The api requires the payload to contains all necessary settings and every api call the new set will replace the existings one entirely.  There is no partial remove or patch support with existing AppSettings.   For instance, if one want to add a new setting, one needs to get existing set, add to that collection and update as a whole.
