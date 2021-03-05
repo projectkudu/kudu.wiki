@@ -26,7 +26,7 @@ When setup DevOps pipeline with RunFromPackage option, for every run, DevOps wil
 
 **Mitigation**: Make sure the template or script include WEBSITE_RUN_FROM_PACKAGE=1 if DevOps's RunFromPackage is selected and vice versa.
 
-## ARM template Common issue
+## ARM Template Common issue
 
 ### Incorrect dependency
 The most common issue is an incorrect ARM resource dependency - the deployment (such as ZipDeploy) should happen when all the config especially these settings have been set (dependsOn).  If deployment happens before or at the same time (lacking dependency), content may be deployed one way (before AppSettings update) while the runtime expects the other (after AppSettings update) given the perception as if deployment never occurs.
