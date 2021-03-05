@@ -27,11 +27,15 @@ When setup DevOps pipeline with RunFromPackage option, for every run, DevOps wil
 **Mitigation**: Make sure the template or script include WEBSITE_RUN_FROM_PACKAGE=1 if DevOps's RunFromPackage is selected and vice versa.
 
 ## ARM template Common issue
-There are two ways to provide AppSettings - in Site and SiteConfig resources in ARM template.   Often times, AppSettings in one place contains WEBSITE_RUN_FROM_PACKAGE or WEBSITE_CONTENTAZUREFILECONNECTIONSTRING but not the others.  When ARM template run, it creates a situation as if the setting is removed and re-added back (or vice versa).  Again this is undesirable and leads to issues.
+The most common issue is an incorrect ARM resource dependency - the deployment (such as ZipDeploy) should happen when all the config especially these settings have been set (dependsOn).  If deployment happens before or at the same time (lacking dependency), content may be deployed one way (before AppSettings update) while the runtime expects the other (after AppSettings update).
 
-Even if the user always define AppSettings in SiteConfig resource only, it can also create such situation in initial site creation and deployment.  During creating site, since no AppSettings is provided in Site resource, the default file system is being used.   Then SiteConfig adds those AppSettings and switches the file system to right before the deployment.  This can also lead to one-time issues for the first template run.
+**Mitigation**: Ensure ZipDeploy taking dependency on SiteConfig / AppSetting especially if these setting exist.
 
-**Mitigation**: Include AppSettings as part of Site resource - see [this example](https://docs.microsoft.com/en-us/azure/templates/microsoft.web/2020-09-01/sites) especially if containing any of these settings.
+Less common issue is due to an inconsistent AppSettings defined in ARM template.  There are two ways to provide AppSettings - in Site and SiteConfig resources.   If AppSettings in one place contains WEBSITE_RUN_FROM_PACKAGE or WEBSITE_CONTENTAZUREFILECONNECTIONSTRING but not the others.  When ARM template run, it creates a situation as if the setting is removed and re-added back (or vice versa).  Again this is undesirable and may lead to issues.
+
+In a rare occasion only happening at site creation on very first template run, even if the user always define AppSettings in SiteConfig resource only,  since no AppSettings is provided in Site resource, the site is created with default file system.   Then SiteConfig adds those AppSettings and create a situation of the file system switching.  This can also lead to one-time issue for the first template run which is usually negligible and success afterward.
+
+**Mitigation**: Include AppSettings as part of Site resource - see [this example](https://docs.microsoft.com/en-us/azure/templates/microsoft.web/2020-09-01/sites) especially if these setting exist.
 
 
 
