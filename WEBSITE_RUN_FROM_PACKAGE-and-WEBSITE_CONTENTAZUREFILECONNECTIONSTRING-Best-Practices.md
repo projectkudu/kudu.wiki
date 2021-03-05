@@ -6,7 +6,7 @@ Below should help isolate one common problem.
 ## Understanding App Service File System
 App Service provides a file system (back by storage) out of the box for user's web apps.  It is a network shared file system allowing multiple instances (in case more than one instances in an App Service Plan) to access the same content.   
 
-There are 2 AppSettings that change the behavior.
+There are 2 AppSettings to customize the File System behavior.
 
 ### WEBSITE_RUN_FROM_PACKAGE
 Instead of typical file layout, all artifacts are kept in one zip file.  This zip file is virtualized as a typical file system to the app.  This setting impacts both deployment (ZipDeploy) behavior to keep the deployed zip file as is (no extracting) and runtime (the zip file virtualization).   The advantage is a faster, more reliable and more atomic deployment (no partial files being changed during runtime, no file locked or in-use issue).
