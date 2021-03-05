@@ -27,9 +27,9 @@ When setup DevOps pipeline with RunFromPackage option, for every run, DevOps wil
 **Mitigation**: Make sure the template or script include WEBSITE_RUN_FROM_PACKAGE=1 if DevOps's RunFromPackage is selected and vice versa.
 
 ## ARM template Common issue
-There are two ways to provide AppSettings - in Site and SiteConfig resources in ARM template.   Often times, AppSettings in one place contains WEBSITE_RUN_FROM_PACKAGE or WEBSITE_CONTENTAZUREFILECONNECTIONSTRING but not the others.  When ARM template run, it creates a situation as if the setting is removed and re-added back (or vice versa).  Again this is undesirable and lead to issues.
+There are two ways to provide AppSettings - in Site and SiteConfig resources in ARM template.   Often times, AppSettings in one place contains WEBSITE_RUN_FROM_PACKAGE or WEBSITE_CONTENTAZUREFILECONNECTIONSTRING but not the others.  When ARM template run, it creates a situation as if the setting is removed and re-added back (or vice versa).  Again this is undesirable and leads to issues.
 
-Even if the user always define AppSettings in just SiteConfig resource, it can also create such situation in newly create site.  During creating site, since no AppSettings is provided in Site resource, the default file system is being used.   The SiteConfig adds such AppSettings and switch the file system right before the deployment.  This can also lead to issues.
+Even if the user always define AppSettings in SiteConfig resource only, it can also create such situation in initial site creation and deployment.  During creating site, since no AppSettings is provided in Site resource, the default file system is being used.   Then SiteConfig adds those AppSettings and switches the file system to right before the deployment.  This can also lead to one-time issues for the first template run.
 
 **Mitigation**: Include AppSettings as part of Site resource - see [this example](https://docs.microsoft.com/en-us/azure/templates/microsoft.web/2020-09-01/sites) especially if containing any of these settings.
 
