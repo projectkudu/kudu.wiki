@@ -11,3 +11,4 @@
 * [[Health Check (Preview)]]
 * [[Optional Client Cert]]
 * [[Best X509Certificate2 Practices]]
+* [[WEBSITE_RUN_FROM_PACKAGE and WEBSITE_CONTENTAZUREFILECONNECTIONSTRING Best Practices]]
