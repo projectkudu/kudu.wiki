@@ -31,7 +31,7 @@ When setup DevOps pipeline with RunFromPackage option, for every run, DevOps wil
 ### Incorrect dependency
 The most common issue is an incorrect ARM resource dependency - the deployment (such as ZipDeploy) should happen when all the config especially these settings have been set (dependsOn).  If deployment happens before or at the same time (lacking dependency), content may be deployed one way (before AppSettings update) while the runtime expects the other (after AppSettings update) given the perception as if deployment never occurs.
 
-**Mitigation**: Ensure ZipDeploy taking dependency on SiteConfig / AppSetting especially if these setting exist.
+**Mitigation**: Ensure ZipDeploy depend on SiteConfig / AppSetting resource especially if these setting exist.
 
 ### Inconsistent definition
 Less common issue is due to an inconsistent AppSettings defined in ARM template.  There are two ways to provide AppSettings - in Site and SiteConfig resources.   If AppSettings in one place contains WEBSITE_RUN_FROM_PACKAGE or WEBSITE_CONTENTAZUREFILECONNECTIONSTRING but not the others.  When ARM template run, it creates a situation as if the setting is removed and re-added back (or vice versa).  Again this is undesirable and may lead to issues.
