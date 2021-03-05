@@ -2,10 +2,12 @@
 Often times, we got complaints why my DevOps deployment with RunFromPackage failed intermittently or why the deployment was successful but my app doesn't find the expected deployed content.   Below should help isolate one common problem.
 
 ## Understanding App Service File System
-App Service provides a file system (back by storage) out of the box for users's web apps.  It is a network shared file system allowing multiple instances (in case more than one instances in an App Service Plan) to access the same content.   There are 2 AppSettings that alters the typical file system.
+App Service provides a file system (back by storage) out of the box for users's web apps.  It is a network shared file system allowing multiple instances (in case more than one instances in an App Service Plan) to access the same content.   
+
+There are 2 AppSettings that alters the typical file system.
 
 ### WEBSITE_RUN_FROM_PACKAGE
-Instead of typical file layout, all artifacts are kept in one zip file.  This zip file is virtualized as a typical file system to the web apps.  This setting alters both deployment (ZipDeploy) behavior to keep the deployed zip file as is (no extracting) and runtime (the zip file virtualization).   The advantage is a faster, more reliable and more atomic deployment (no partial files being changed during runtime, no file locked or in use issue).
+Instead of typical file layout, all artifacts are kept in one zip file.  This zip file is virtualized as a typical file system to the app.  This setting impacts both deployment (ZipDeploy) behavior to keep the deployed zip file as is (no extracting) and runtime (the zip file virtualization).   The advantage is a faster, more reliable and more atomic deployment (no partial files being changed during runtime, no file locked or in-use issue).
 
 ### WEBSITE_CONTENTAZUREFILECONNECTIONSTRING
 This switches from App Service file system to user's provided Azure Files - common scenario for Azure Functions.  The advantage is there is no downtime during App Service infrastructure upgrade.   One can also achieve better performance with higher SKU Azure Files.
