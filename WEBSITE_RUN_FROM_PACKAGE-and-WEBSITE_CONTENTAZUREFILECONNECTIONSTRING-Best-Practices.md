@@ -38,7 +38,7 @@ Less common issue is due to an inconsistent AppSettings defined in ARM template.
 
 In a rare occasion only happening at site creation on very first template run, even if the user always define AppSettings in SiteConfig resource only,  since no AppSettings is provided in Site resource, the site is created with default file system.   Then SiteConfig adds those AppSettings and create a situation of the file system switching.  This can also lead to one-time issue for the first template run which is usually negligible and success afterward.
 
-**Mitigation**: Include AppSettings as part of Site resource - see [this example](https://docs.microsoft.com/en-us/azure/templates/microsoft.web/2020-09-01/sites) especially if these setting exist.
+**Mitigation**: Include AppSettings as part of Site resource - see [this simple example](https://github.com/projectkudu/kudu/wiki/ARMTemplate:-RunFromPackage-sample) especially if these setting exist.
 
 
 
