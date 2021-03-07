@@ -1,5 +1,5 @@
 # Overview
-Often times, users reported the DevOps deployment with RunFromPackage failed intermittently or why the deployment was successful but my app didn't find the expected deployed content.   
+Often times, users reported the DevOps deployment with RunFromPackage failed intermittently or why my app didn't find the expected deployed content after a successful deployment.   
 
 Below should help isolate one common problem.
 
