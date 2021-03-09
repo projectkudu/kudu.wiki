@@ -1,5 +1,5 @@
 ## Overview
-These are two common ways to deploy your application given zipped artifact; **MSDeploy** and **ZipDeploy**.    
+These are two common ways to deploy your application given zipped artifact; **MSDeploy** and **ZipDeploy**.   These are two different mechanisms and their package layout are different and not interchangeable.
 
 ## MSDeploy 
 MSDeploy has been there since IIS and it has many options not only to simply unzip and lay out the artifacts; but also configure various IIS and web configurations.  One requires **VS or MSDeploy tooling** to generate MSDeploy zip package.   If you are using other tooling such as typical zip tool, the MSDeploy may not understand whe content resulting in unintelligible error such as **certain directory not found** or **create file operation failed**.  The content in the zip is usually **not** the same as the outcome on **d:\home\site\wwwroot**.
