@@ -349,9 +349,6 @@ See [this](https://ruslany.net/2019/06/azure-app-service-deployment-slots-tips-a
 
 The WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT setting detailed [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Configuration-Settings) is no longer supported for controlling Functions scaling. The new setting is called functionAppScaleLimit and is detailed [here](https://docs.microsoft.com/en-us/azure/azure-functions/event-driven-scaling#limit-scale-out) .
 
-
-
-
 ## Linux on App Service settings
 
 See https://docs.microsoft.com/en-us/azure/app-service/containers/app-service-linux-faq for details on `WEBSITES_ENABLE_APP_SERVICE_STORAGE`, `WEBSITES_CONTAINER_START_TIME_LIMIT`, `WEBSITES_PORT` and other settings.
