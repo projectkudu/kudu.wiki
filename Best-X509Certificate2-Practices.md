@@ -4,7 +4,7 @@ When using X509Certificate2 in App Services, there are some best practices to av
 
 ### Private key are stored in User Profile folder
 
-By default, X509Certificate2 with private key is stored in User Profile file.   An App Service will need to have AppSettings WEBSITE_LOAD_USER_PROFILE = 1.   The equivalent settings which will enable User Profile indirectly is WEBSITE_LOAD_CERTIFICATES = * or <thumbprints>.   The app can access the certificate from X509Store and need not worry about the private key file management.
+By default, X509Certificate2's private key is stored in User Profile file.   An App Service will need to have AppSettings WEBSITE_LOAD_USER_PROFILE = 1.   The equivalent settings which will enable User Profile indirectly is WEBSITE_LOAD_CERTIFICATES = * or <thumbprints>.   The app can access the certificate from X509Store and need not worry about the private key file management.
 
 However, if the app were to explicitly instantiate the X509Certificate2 from a blob (downloaded from Azure Key Vault for instance) or a PFX file deployed with an app, one need to pay attention to private key file nature.  The recommendation is to avoid private key file in the first place by using X509KeyStorageFlags.EphemeralKeySet (see https://github.com/suwatch/InMemoryX509Certificate in case this flag is not available in the previous netframework).  
 
