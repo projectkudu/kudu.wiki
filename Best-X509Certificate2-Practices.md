@@ -8,7 +8,7 @@ By default, X509Certificate2's private key is stored in User Profile file.   An 
 
 However, if the app were to explicitly instantiate the X509Certificate2 from a blob (downloaded from Azure Key Vault for instance) or a PFX file deployed with an app, one needs to pay attention to private key file nature.  The recommendation is to avoid storing private key file in the first place by using X509KeyStorageFlags.EphemeralKeySet (see https://github.com/suwatch/InMemoryX509Certificate in case this flag is not available in the previous netframework).  
 
-If X509KeyStorageFlags.UserKeySet (or default) flag is used, one private key container file C:\Users\\\<Site>\AppData\Roaming\Microsoft\Crypto\RSA\\\<SID>\\\<KeyContainer> will be created/associated with X509Certificate2 instance.   The file is deleted when X509Certificate2 disposal or GC-ed.   Often times, application keeps creating this object without proper dispose leading C:\Users\\\<Site> profile out of disk space.  
+If X509KeyStorageFlags.UserKeySet (or default) flag is used, one private key container file C:\Users\\\<Site>\AppData\Roaming\Microsoft\Crypto\RSA\\\<SID>\\\<KeyContainer> will be created/associated with X509Certificate2 instance.   The file is deleted when X509Certificate2 disposal or GC-ed.  Hence, the recommendation tis o always timely dispose when no longer use the certificate.  Often times, application keeps creating this object without proper dispose leading C:\Users\\\<Site> profile out of disk space.  
 
 ### Cache and reuse X509Certificate2
 
