@@ -1,3 +1,4 @@
+# Overview
 Every Azure web site has an associated 'scm' service site, which runs both Kudu and other [Site Extensions](https://github.com/projectkudu/kudu/wiki/Azure-Site-Extensions).
 
 If your web site has URL `http://mysite.azurewebsites.net/`, then the root URL of the Kudu service is `https://mysite.scm.azurewebsites.net/`. Note the added `scm` token.
@@ -5,14 +6,20 @@ If your web site has URL `http://mysite.azurewebsites.net/`, then the root URL o
 For mobile services, the site URL looks like `https://myservice.azure-mobile.net/`, and the Kudu root URL is 
 `https://myservice.scm.azure-mobile.net/default.aspx`.
 
-Notes:
+Notes: The scm service host name is not affected by the presence of custom host names in your site. It always has the pattern above.
 
-- The scm service host name is not affected by the presence of custom host names in your site. It always has the pattern above.
-- The scm site uses single sign on, so if you're already logged on to the Azure portal, you will be able to go directly to it without typing additional credentials.
-- If you prefer not to use Single Sign On and instead use basic auth, you can go to `http://mysite.scm.azurewebsites.net/basicauth` (`https://myservice.scm.azure-mobile.net/basicauth` for mobile services). The scm service will prompt you for credentials. Here, you can use either the user publishing credentials (same as you use for git), or the site level credentials. See [[Deployment-credentials]] for details.
+# Authentication / Authorization
+The scm service requires authentication and authorization.
 
+## Authentication
+There are 2 authentication mechanisms.
+- Single sign on.  This is only available and a default mechanism accessing via browser.   User will be authenticated via AAD login.
+- Basic Auth using [[Deployment-credentials]].  This is default for non browser - such as curl.  However, one can force this mode on browser by appending **basicauth** such as `https://mysite.scm.azurewebsites.net/basicauth`.  
 
-## Once you're in the Kudu service
+## Authorization
+The authenticated user will be authorized using Role Based Access Check (RBAC).  For site-level credential ($sitename), RBAC is not applicable; instead, it must be associated with the site being accessed.
+
+# Once you're in the Kudu service
 
 The root of the Kudu service has links to various things that can be done from there, and are discussed elsewhere in this wiki. e.g., you can:
 
