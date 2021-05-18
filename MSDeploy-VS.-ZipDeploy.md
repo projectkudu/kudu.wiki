@@ -7,7 +7,7 @@ MSDeploy has been there since IIS and it has many options not only to simply unz
 ## ZipDeploy 
 ZipDeploy (as name stated) is intended for xcopy or ftp style deployment.  It unzips the artifacts and lay them out exactly to **d:\home\site\wwwroot**.  You can use any tooling (such as one coming with Windows) to zip your content.
 
-By default, the Zip package will be deflated to **d:\home\site\wwwroot** as is.   **Optionally**, to allow Zip package deployed with ZipDeploy to mount as read-only virtual filesystem directly without deflating or extracting, do set appSettings WEBSITE_RUN_FROM_PACKAGE=1.  `This setting does **not** work with MSDeploy.`  This advantage is to allow atomic and reliable deployment (no more files being locked).  Since it will mount as **read-only**, app runtime will not be able to create or modify files under `d:\home\site\wwwroot`.  In addition, Azure Functions Portal will also prevent you from modifying the Function Apps.
+By default, the Zip package will be deflated to **d:\home\site\wwwroot** as is.   **Optionally**, to allow Zip package deployed with ZipDeploy to mount as read-only virtual filesystem directly without deflating or extracting, do set appSettings WEBSITE_RUN_FROM_PACKAGE=1.  `This setting does **not** work with MSDeploy.`  The advantage is to allow atomic and reliable deployment (no more files being locked).  Since it will mount as **read-only**, app runtime will not be able to create or modify files under `d:\home\site\wwwroot`.  In addition, Azure Functions Portal will also prevent you from modifying the Function Apps.
 
 ## ARM Template support
 Both deployments supported by ARM template (just different extension name) – samples below.   
