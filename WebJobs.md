@@ -28,7 +28,7 @@ d:\
                               |-- other files
 ```
 
-To deploy a webjob, create a zip file with content structure as it will be deflated to `d:\home\site\wwwroot` as is - for instance, the top level folder when you open a zip file should be App_Data folder.  Then, simply use zipdeploy to deploy the zip.   This is commonly used to deploy webjobs via ARM or EV2.
+To deploy a webjob, create a zip file with content structure as it will be deflated to `d:\home\site\wwwroot` as is - for instance, the top level folder when you open a zip file should be App_Data folder.  Then, simply use zipdeploy to deploy the zip.   This is commonly used to deploy webjobs via ARM template or EV2.
 
 As an alternative, `d:\home\site\jobs\...` can be used instead of `d:\home\site\wwwroot\app_data\jobs\...`. This is useful when using Run-From-Zip, which makes `d:\home\site\wwwroot` become read-only.
 
