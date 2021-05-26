@@ -116,11 +116,10 @@ However, applications may create a socket which can listen for connections from 
 
 #### Local Address Requests
 
-Connection attempts to local addresses (_e.g._ `localhost`, `127.0.0.1`) and the machine's own IP will fail, _except_ if another process in the _same_ sandbox has created a listening socket on the destination port.  
+Connection attempts to local addresses (_e.g._ `localhost`, `127.0.0.1`) and the machine's own IP will fail, _except_ if another process in the _same_ sandbox has created a listening socket on the destination port.  The listening port must be > 1024 and not currently in used.   Otherwise, you may get below exception.
 
-Rejected connection attempts, such as the following example which attempts to connect to `127.0.0.1:80`, from .NET will result in the following exception:
 ```
-Exception Details: System.Net.Sockets.SocketException: An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:80
+Exception Details: System.Net.Sockets.SocketException: An attempt was made to access a socket in a way forbidden by its access permissions 127.0.0.1:...
 ```
 
 #### Private Address Requests
