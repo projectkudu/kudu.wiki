@@ -3,13 +3,32 @@ Ability to run a script (called job) in 2 different ways:
 1. Trigger - run the job every time an API is called or a schedule is reached.
 2. Continuous - make sure the job is always running (job should have a while loop but when it goes down we bring it back up).
 
-Jobs are deployed by copying them to the right place in the file-system (or using a designated API which will do the same). These Jobs will run under the worker process of the SCM\Kudu Web Site and not the main site. 
+Jobs are deployed by copying them to `d:\home\site\wwwroot` as illustrated below. These Jobs will run under the worker process of the SCM\Kudu Web Site and not the main site. 
 
-To deploy a triggered job copy your binaries to:
-```d:\home\site\wwwroot\app_data\jobs\triggered\{job name}```
+```
+d:\
+  |-- home
+      |-- site
+          |-- wwwroot
+              |-- App_Data
+                  |-- jobs
+                      |-- triggered
+                      |   |-- job1
+                      |   |   |-- run.bat
+                      |   |   |-- other files
+                      |   |-- job2
+                      |       |-- run.bat
+                      |       |-- other files
+                      |-- continuous
+                          |-- job3
+                          |   |-- run.bat
+                          |   |-- other files
+                          |-- job4
+                              |-- run.bat
+                              |-- other files
+```
 
-To deploy a continuous job copy your binaries to:
-```d:\home\site\wwwroot\app_data\jobs\continuous\{job name}```
+To deploy a webjob, create a zip file with content structure as it will be deflated to `d:\home\site\wwwroot` as is - for instance, the top level folder when you open a zip file should be App_Data folder.  Then, simply use zipdeploy to deploy the zip.   This is commonly used to deploy webjobs via ARM or EV2.
 
 As an alternative, `d:\home\site\jobs\...` can be used instead of `d:\home\site\wwwroot\app_data\jobs\...`. This is useful when using Run-From-Zip, which makes `d:\home\site\wwwroot` become read-only.
 
