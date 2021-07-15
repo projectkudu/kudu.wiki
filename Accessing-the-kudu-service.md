@@ -31,4 +31,4 @@ The root of the Kudu service has links to various things that can be done from t
 
 ## Security
 
-Ones with Kudu access are ones owning the site.  To expand, they can deploy any codes (good or malicious) to and has access to any secret settings of the site (eg. KeyVault, SQL and Storage credentials, Private Certificates, etc.).   In Azure, only those with Contributor / Owner access (to be exact, with `microsoft.web/sites/publish/action` or, for slot, `microsoft.web/sites/slots/publish/action`) will have access to Kudu (SCM).       
+Ones with Kudu access are ones owning the site - regardless if read-only or not.  To expand, they can deploy any codes (good or malicious) to and able to read any secret settings of the site (eg. KeyVault, SQL and Storage credentials, Private Certificates, etc.).   Hence for Azure, only those with Contributor / Owner access (to be exact, with `microsoft.web/sites/publish/action` or, for slot, `microsoft.web/sites/slots/publish/action`) can access to Kudu (SCM).       
