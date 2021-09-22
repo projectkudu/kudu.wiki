@@ -333,7 +333,7 @@ To ensure, REST api calls to update site and siteconfig are completely applied t
 
 **Important: Set this app setting on all slots.**
 
-In the case of a storage volume failover or reconfiguration, your app is switched over to a standby storage volume. Creating the App Setting below on all slots will prevent your worker process from recycling when the storage infrastructure changes. Do **not** set this value if you are running a Windows Communication Foundation (WCF) application. If you are not using a WFC application there is no downside to creating this App Setting.  
+After slot swaps, the app may experience unexpected restarts. This is because after a swap, the hostname binding configuration goes out of sync, which by itself doesn't cause restarts. However, certain underlying storage events (such as storage volume failovers) may detect these discrepancies and force all worker processes to restart. To minimize these types of restarts, set the app setting below on all slots. Do **not** set this value if you are running a Windows Communication Foundation (WCF) application. If you are not using a WFC application there is no downside to creating this App Setting.  
 
     WEBSITE_ADD_SITENAME_BINDINGS_IN_APPHOST_CONFIG=1
 
