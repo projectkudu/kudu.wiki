@@ -14,7 +14,7 @@ When using Kudu or MSDeploy, there are all kind of possibilities:
 - maybe you have a custom deployment script that doesn't quite work
 - maybe you're running into a Kudu bug
 
-We can help investigate those after you have made the determination that you are in fact dealing with a deployment issue.   We would need *SiteName, UTC time of deployment operation and the package/artifact being deployed* - without such we won't have any to compare with.
+We can help investigate those after you have made the determination that you are in fact dealing with a deployment issue.   We would need **SiteName, UTC time of deployment operation and the package/artifact being deployed** - without such we won't have any to compare with.
 
 When using VS Online, it could be a range of other things, best discussed on the [VS Online Forum](https://social.msdn.microsoft.com/Forums/vstudio/en-US/home?forum=TFService)
 
