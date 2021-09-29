@@ -11,7 +11,7 @@ There are 2 AppSettings to customize the File System behavior.
 ### WEBSITE_RUN_FROM_PACKAGE
 Instead of typical file layout, all artifacts are kept in one zip file.  This zip file is virtualized as a typical file system to the app.  This setting impacts both deployment (ZipDeploy) behavior to keep the deployed zip file as is (no extracting) and runtime (expecting and virtualizing the deployed zip file).   The advantage is a faster, more reliable and more atomic deployment (no partial files being changed, no file locked or in-use issue during deployment while the app is running).
 
-### WEBSITE_CONTENTAZUREFILECONNECTIONSTRING
+### WEBSITE_CONTENTAZUREFILECONNECTIONSTRING and WEBSITE_CONTENTSHARE
 This switches from App Service file system to user's provided Azure Files - common scenario for Azure Functions.  The advantage is there is no downtime during App Service infrastructure upgrade.   One can also achieve better performance with higher SKU Azure Files.
 
 
