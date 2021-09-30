@@ -20,11 +20,6 @@ You can also right click on a process and choose Properties.  From here, you can
 
 ## Preventing files from being locked
 
-### Specify ReadOnly application
-
-Most application contents are, after deployment, read-only in nature.   Meaning, the deployed contents contains all artifacts needed for application to run and the running application does not self-modify its own artifacts (eg. replace with newer binaries).   All updates can only be done with deployment.   Then, you can declare your application is read-only by adding appSettings `WEBSITE_READONLY_APP=1`.  This is common for ASP.NET application.   The setting will ensure the file will never be locked.          
-
-
 ### Safe deployment using Slot
 
 If you want to avoid downtime during deployment, you should avoid deploy artifacts directly to live production slot.   Instead, you should always deploy to slot, verify and perform the swap.  They all can be done in a single ARM template.   See [this](https://azure.github.io/AppService/2019/10/02/Swap-slots-with-arm-templates.html) for more information.  
@@ -92,3 +87,7 @@ While this technique can work, using 'App Offline' is cleaner and is the preferr
 ### Check if files have the read-only attribute
 
 In some cases, files end up with this attribute, which prevents them getting overwritten. To check for this, go to Kudu Console and run `attrib somefile.txt`, and check if it includes the R (read-only) attribute. If it does, run `attrib -r somefile.txt` to remove it. You should also check other files in the folder in case they have the same issue (you can run `attrib -r *.*` to do them all at once).
+
+### Specify ReadOnly application
+
+Most application contents are, after deployment, read-only in nature.   Meaning, the deployed contents contains all artifacts needed for application to run and the running application does not self-modify its own artifacts (eg. replace with newer binaries).   All updates can only be done with deployment.   Then, you can declare your application is read-only by adding appSettings `WEBSITE_READONLY_APP=1`.  This is common for ASP.NET application.   The setting will ensure the file will never be locked.  
