@@ -26,7 +26,7 @@ If you want to avoid downtime during deployment, you should avoid deploy artifac
 
 ### Run from a package
 
-This [feature](https://github.com/Azure/app-service-announcements/issues/84) greatly reduces the chances of running into locked files issues, and also has a number of other benefits, as described on that link.
+This [feature](https://github.com/Azure/app-service-announcements/issues/84) greatly reduces the chances of running into locked files issues, and also has a number of other benefits, as described on that link.   Also check out these [best practices](https://github.com/projectkudu/kudu/wiki/WEBSITE_RUN_FROM_PACKAGE-and-WEBSITE_CONTENTAZUREFILECONNECTIONSTRING-Best-Practices).
 
 ### Stopping the site (or slot) before deploying
 
