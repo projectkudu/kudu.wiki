@@ -45,6 +45,48 @@ By setting `SCM_TARGET_PATH`, you can define `to` which subfolder in `wwwroot` t
 
 Simply use a combination of `PROJECT` and `SCM_TARGET_PATH` [#664](https://github.com/projectkudu/kudu/issues/664)
 
-## Notes
+#### Notes
 
-See these [steps](http://social.msdn.microsoft.com/Forums/windowsazure/en-US/46cd0039-7427-4c77-b796-cabeb5eb5316/git-deployment-and-get-my-files-back) from a forum user who successfully used this.
+See these [steps](http://social.msdn.microsoft.com/Forums/windowsazure/en-US/46cd0039-7427-4c77-b796-cabeb5eb5316/git-deployment-and-get-my-files-back) from a forum user who uses in-place deployment for a specific scenario.
+
+### How to turn off in-place deployment?
+In some situations, in place deployments might not be suitable for use in production scenarios. One specific scenario where in-place deployment is not recommended is where the web app is configured to serve static files. If proper attention is not taken to the app's code/configuration, the files in .git folder will end up getting served as static content. To migrate away from in-place deployments, follow the below steps.
+
+- `git clone` to a local directory to backup current content
+-  Login to the SCM endpoint (appname.scm.azurewebsites.net)
+-  Navigate to equivalent command prompt:
+   - Linux: SSH/Bash
+   - Windows: Cmd/Powershell
+-  Look for file settings.xml in deployment folder:
+   - Linux: `/home/site/deployments/`
+   - Windows: `D:\home\site\deployments`
+
+If settings.xml is found
+
+- Confirm if the SCM_REPOSITORY_PATH is set to wwwroot
+- Change the value of SCM_REPOSITORY_PATH to `repository` or remove the line with the key SCM_REPOSITORY_PATH.
+- Migrate the .git content to the repository folder 
+  - Linux: `mv /home/site/wwwroot/.git /home/site/repository/`
+  - Windows: `move d:\home\site\wwwroot\.git d:\home\site\repository\`
+- Verify repository is in a good state:
+  - `git pull`
+  - `git log`
+
+
+If the settings.xml is not found:
+- Create a new settings.xml file with the following content
+   - Linux: `/home/site/deployments/`
+   - Windows: `D:\home\site\deployments`
+```<?xml version="1.0" encoding="utf-8"?>
+<settings>
+  <deployment>
+    <add key="SCM_REPOSITORY_PATH" value="repository" />
+  </deployment>
+</settings>
+```
+- Migrate the .git content to the repository folder 
+  - Linux: `mv /home/site/wwwroot/.git /home/site/repository/`
+  - Windows: `move d:\home\site\wwwroot\.git d:\home\site\repository\`
+- Verify repository is in a good state:
+  - `git pull`
+  - `git log`
