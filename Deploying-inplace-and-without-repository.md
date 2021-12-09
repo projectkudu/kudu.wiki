@@ -7,6 +7,7 @@ There are a couple of settings that can be used to optimize the deployment.  Bel
 * SCM_REPOSITORY_PATH
 
 This represents the repository path.  The value can either be absolute path (such as `d:\home\site\myfolder`) or a relative path of site directory; for instance, `myfolder` setting means `d:\home\site\myfolder`.  The default is `repository`; meaning the repository will be created at `d:\home\site\repository` folder.
+
   
 * SCM_NO_REPOSITORY
 
@@ -28,6 +29,8 @@ Given the above 4 settings, one can use in combination to achieve interesting sc
 By setting `SCM_REPOSITORY_PATH` to `wwwroot`, the repository (artifact source) and wwwroot (destination) folders are the same!  The benefit is there is no need to copy from repository (or temporary folder in case of msbuild) to wwwroot.  This speeds up the deployment especially for sites with many files and only a few changed for each deployments.  This is very suitable for site (aka. Basic Web Site) that requires no msbuild.
 
 By the way, this mode is turned on automatically when the `git clone\fetch` is occurred for site initially deployed by msdeploy (gallery) as well as ftp deploy. 
+
+#### Note: When using Inplace deployment in App Service Linux, take additional steps in code/config of the application to make sure the contents of .git folder is not served as static content.
 
 ### Inplace deployment with readonly history
 
