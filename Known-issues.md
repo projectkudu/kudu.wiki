@@ -50,3 +50,7 @@ Our hope is that this issue is fixed in the newest msysgit (version 2.5.x). Righ
 
 The http requests coming for an App Service will first arrive at the load balancer (aka. FrontEnd) before getting forwarded to the worker machine.   There is a hardcoded timeout of 4 mins on load balancer.  Meaning, once the request is forwarded if there is a period of 4 mins (or 240 secs) without response writing back, the load balance will timeout the request with 502 to caller.   The worker may not be aware about this and continue to execute the request till completion (200 status in IISLog).  To workaround this timeout, an App Service must keep writing the response back and avoid this 4 mins gap of idle response.  
 
+### NullRepositoy: ChangeSetId(...) does not match ...
+
+This error may happen during ZipDeploy to an App Service.  The common cause was an App Service may already be setup to deploy from Git thru Azure Portal Deployment Center.  In order to avoid two different deployment sources/artifacts conflict (ZipDeploy vs. Git), App Service only allows one deployment source to be setup.  To workaround, go to Azure Portal Deployment Center and disconnect the deployment from an App Service.  In addition, one may have to delete d:\home\site\repository directory as well as d:\home\site\deployments\settings.xml file.
+
