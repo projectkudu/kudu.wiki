@@ -52,5 +52,5 @@ The http requests coming for an App Service will first arrive at the load balanc
 
 ### NullRepositoy: ChangeSetId(...) does not match ...
 
-This error may happen during ZipDeploy to an App Service.  The common cause was an App Service is setup to deploy from git or, at some point, was setup but not completely disconnect from git.  As a result, any deployment from other mechanisms (such as ZipDeploy) will fail with such error to prevent multiple conflicting deployment sources.  To workaround, go to Azure Portal Deployment Center and disconnect the deployment from an App Service.  In addition, one may have to delete d:\home\site\repository directory as well as d:\home\site\deployments\settings.xml file.
+This error may happen during ZipDeploy to an App Service.  The common cause was an App Service is setup to deploy from git or, at some point, was setup but not completely disconnect from git.  As a result, any other deployment mechanisms (such as ZipDeploy) will fail with that error to prevent multiple conflicting deployment sources to the same App Service.  To workaround, go to Azure Portal Deployment Center and disconnect the deployment from an App Service.  In addition, one may have to delete d:\home\site\repository directory as well as d:\home\site\deployments\settings.xml file.
 
