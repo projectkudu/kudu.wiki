@@ -4,7 +4,7 @@ To add a **post deployment action hook** you simply need to place a script file 
 
 The location of these scripts is set as a default setting which can be overwritten by updating the setting: `SCM_POST_DEPLOYMENT_ACTIONS_PATH`. That can be set to
 
-- And absolute path
+- An absolute path
 - A relative path from D:\home\site\repository
 
 You can add more than one script files and they will all run one by one. If a script returns an error exit code (<>0), the deployment fails and the next script is not called.
