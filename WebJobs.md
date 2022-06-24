@@ -30,7 +30,11 @@ d:\
 
 To deploy a webjob, create a zip file with content structure as it will be deflated to `d:\home\site\wwwroot` as is - for instance, the top level folder when you open a zip file should be App_Data folder.  Then, simply use zipdeploy to deploy the zip.   This is commonly used to deploy webjobs via ARM template or EV2.
 
-As an alternative, `d:\home\site\jobs\...` can be used instead of `d:\home\site\wwwroot\app_data\jobs\...`. This is useful when using Run-From-Zip, which makes `d:\home\site\wwwroot` become read-only.
+As an alternative, `d:\home\site\jobs\...` can be used instead of `d:\home\site\wwwroot\app_data\jobs\...`. This is useful when using Run-From-Package, which makes `d:\home\site\wwwroot` become read-only.
+
+__Managing Azure WebJobs via the portal with Run from Package__
+
+Customers who are running with the default location of  `d:\home\site\wwwroot\app_data\jobs\...` and using Run-From-Package may see 404 responses when starting or stopping the WebJobs. The start\stop mechanism requires write access to add the disable.job for stopping a continuous WebJob and deleting it when starting it. This will not succeed when the location is read-only.
 
 **Note:** see the Deployment section below for alternative ways of deploying WebJobs.
 
