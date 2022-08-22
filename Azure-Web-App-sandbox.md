@@ -43,7 +43,9 @@ While writing is not allowed, the reading and enumeration of keys and values are
 
 #### Access to Event Log
 
-While apps are not permitted to read from or write to the Event Log service _per se_, a virtualized event log is available which requires no change to app code to use.  Events written using the normal event logging APIs will be written to an XML file located at `%SYSTEMDRIVE%\home\logfiles\eventlog.xml`.  This virtualized event log has a rotating limit of 1000 events &mdash; events written past this limit still be written, but will cause the oldest events to be removed from the file. This virtualization is done to enable better debugging of apps as well as to support applications which require, as part of their basic function, the registration and use of event sources.  Technically, this virtualization is done in user-mode within the application process itself using [API hooking](http://research.microsoft.com/en-us/projects/detours/).  
+While apps are not permitted to read from or write to the Event Log service _per se_, a virtualized event log is available which requires no change to app code to use.  Events written using the normal event logging APIs will be written to an XML file located at `%SYSTEMDRIVE%\home\logfiles\eventlog.xml`.  
+
+The eventlog.xml file is rotated when it reaches the 1MB size limit.
 
 #### Access to out-of-process COM servers
 
