@@ -150,6 +150,8 @@ The following settings must be set in the Azure App Settings, and cannot be over
 
 ### Using git.exe instead of libgit2sharp for git operations
 
+This is often useful to workaround LIBGIT2SHARP hangs fetching repo (especially large one).   
+
     SCM_USE_LIBGIT2SHARP_REPOSITORY=0
 
 ### Change the Node version
