@@ -38,9 +38,9 @@ Another important note is that the Main site and the scm site do not share temp 
 You can check  your limit and usage in portal by going to "Diagnose and solve problems" section of your App Service blade, selecting "Best Practices", "Best Practices for Availability, Performance", and then "Temp File Usage On Workers". Please note that the displayed usage and limits are per worker, and are aggregated across all apps in the same app service plan.
 
 ### Drive mapping
-The best practice is to not hardcode any drive letter and instead of using paths like d:\home in the code use rather %HOME%. The environment variable will be always correctly set.
+The best practice is to not hardcode any drive letter and instead of using paths like d:\home in the code use rather %HOME% (or %SystemDrive% if just the root path is needed). The environment variables will be always set correctly.
 
-On subset of App Service instances this environment variable might resolve to D: drive (typically apps deployed in the past), on others it might resolve to C: drive (typically new apps). As underlying improvements and maintenances are performed, apps will be automatically shifted to architecture which will have C: drive as the OS drive, thus %HOME% will resolve to C: paths as well. To ensure backward compatibility, when the OS drive becomes C: drive, there is still mapping from D: to C: as well, so any apps which had D: paths hardcoded will still work correctly.
+On subset of App Service instances the environment variables might resolve to D: paths (typically apps deployed in the past), on others they might resolve to C: paths (typically new apps). As underlying improvements and maintenances are performed, apps will be automatically shifted to architecture which will have C: drive as the OS drive, thus %HOME% (and %SystemDrive%) will resolve to C: paths as well. To ensure backward compatibility, when the OS drive becomes C: drive, there is still mapping from D: to C: as well, so any apps which had D: paths hardcoded will still work correctly.
 
 ### Machine level read-only files
 
