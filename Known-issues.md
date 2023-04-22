@@ -54,3 +54,12 @@ The http requests coming for an App Service will first arrive at the load balanc
 
 This error may happen during ZipDeploy to an App Service.  The common cause was an App Service is setup to deploy from git or, at some point, was setup but not completely disconnect from git.  As a result, any other deployment mechanisms (such as ZipDeploy) will fail with that error to prevent multiple conflicting deployment sources to the same App Service.  To workaround, go to Azure Portal Deployment Center and disconnect the deployment from an App Service.  In addition, one may have to delete d:\home\site\repository directory as well as d:\home\site\deployments\settings.xml file.
 
+## Invoke-RestMethod -Method POST failed with 403
+
+**Invoke-RestMethod -Method POST** (as well as **Invoke-WebRequest**), by default, sends **Content-Type: application/x-www-form-urlencoded** and **User-Agent: Mozilla/5.0, ..**.   This is a browser **FORM POST** scenario and, to prevent CSRF, **Referer** header is required (browsers always send that) and must match the current HOST.  Invoke-RestMethod does not send that and the request is rejected.
+
+To workaround - either of the below would do.
+- Use **PUT** instead of POST method.
+- Set different **User-Agent** other than those of known browser User-Agents (Mozilla/.. among other things).
+- Set request header **Content-Type**: application/octet-stream.  One should do this anyway since the zip payload is indeed stream - not form body format.
+- Set request header **Referer**: https://**samehostname**
