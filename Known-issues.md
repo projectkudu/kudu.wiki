@@ -61,5 +61,5 @@ This error may happen during ZipDeploy to an App Service.  The common cause was 
 To workaround - either of the below would do.
 - Use **PUT** instead of POST method.
 - Set different **User-Agent** other than those of known browser User-Agents (Mozilla/.. among other things).
-- Set request header **Content-Type**: application/octet-stream.  One should do this anyway since the zip payload is indeed stream - not form body format.
+- Set request header **Content-Type** to match the content.   For instance, Zipdeploy's content-type should be **application/octet-stream** or **application/json** depending on the payload.
 - Set request header **Referer**: https://**samehostname**
