@@ -56,7 +56,7 @@ This error may happen during ZipDeploy to an App Service.  The common cause was 
 
 ## Invoke-RestMethod -Method POST failed with 403
 
-**Invoke-RestMethod -Method POST** (as well as **Invoke-WebRequest**), by default, sends **Content-Type: application/x-www-form-urlencoded** and **User-Agent: Mozilla/5.0, ..**.   This is a browser **FORM POST** scenario and, to prevent CSRF, **Referer** header is required (browsers always send that) and must match the current HOST.  Invoke-RestMethod does not send that and the request is rejected.
+**Invoke-RestMethod -Method POST** (as well as **Invoke-WebRequest**), by default, sends **Content-Type: application/x-www-form-urlencoded** and **User-Agent: Mozilla/5.0, ..**.   This is a browser **FORM POST** scenario and, to prevent CSRF, **Referer** header is required (browsers always send this header) and must match the current HOST.  Invoke-RestMethod does not send Referer header; hence, the request is rejected.
 
 To workaround - either of the below would do.
 - Use **PUT** instead of POST method.
