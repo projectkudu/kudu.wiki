@@ -35,3 +35,23 @@ Both deployments supported by ARM template (just different extension name) – s
 ```
 
 **Note**: ARM does not support stream content; meaning, one cannot upload local content directly to WebApp via ARM.  Instead, the content needs to be out-of-band upload to a service (such as Azure Storage) which subsequently allows access to http(s).  Then, configure the **packageUri** with the content URL with ARM template.  
+
+
+## SCM REST APIs
+To deploy directly to SCM, call PUT with below payload
+
+```json
+        PUT /msdeploy
+        {
+          "packageUri": "https://..../msdeploy_content.zip"
+        }
+```
+
+```json
+        PUT /api/zipdeploy
+        {
+          "packageUri": "https://..../zipdeploy_content.zip"
+        }
+```
+
+**Note**: For MSDeploy, the deployment will happen in the background and status can be polled from /msdeploy/status.   For ZipDeploy, see [this](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file-or-url).  
