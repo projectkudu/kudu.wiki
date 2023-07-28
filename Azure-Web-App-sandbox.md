@@ -1,16 +1,16 @@
-_This article is provided with the intent of communicating various runtime execution limitations enforced by the Azure Web Apps platform.  This article will serve as the foremost point of communication regarding this topic and will be updated whenever changes occur._
+_This article is provided with the intent of communicating various runtime execution limitations enforced by the Azure Web Apps platform on Windows. It doesn't cover in detail other options such as Windows Container Web Apps or Linux Web Apps. This article will serve as the foremost point of communication regarding this topic and will be updated whenever changes occur._
 
 ### Introduction
 
-All Azure Web Apps (as well as Mobile App/Services, WebJobs and Functions) run in a secure environment called a _sandbox_. Each app runs inside its own sandbox, isolating its execution from other instances on the same machine as well as providing an additional degree of security and privacy which would otherwise not be available.  The sandbox mechanism aims to ensure that each app running on a machine will have a minimum guaranteed level of service; furthermore, the runtime limits enforced by the sandbox protects apps from being adversely affected by other resource-intensive apps which may be running on the same machine
+Azure Web Apps on Windows (as well as Mobile App/Services, WebJobs and Functions) run in a secure environment called a _sandbox_. Each app runs inside its own sandbox, isolating its execution from other instances on the same machine as well as providing an additional degree of security and privacy which would otherwise not be available.  The sandbox mechanism aims to ensure that each app running on a machine will have a minimum guaranteed level of service; furthermore, the runtime limits enforced by the sandbox protects apps from being adversely affected by other resource-intensive apps which may be running on the same machine.
 
-### Purpose of the sandbox
+### Purpose of the Web App sandbox for Windows
 
 The App Service platform execution environment differs from a local execution environment mainly due to multi-tenancy &mdash; because a single physical machine in the data center can be concurrently executing apps and services belonging to a large number of differing customers, resources are more constrained than in the case of an app running on a single machine.  The sandbox mechanism mitigates the risk of service disruption due to resource contention and depletion in two ways: it (1) ensures that each app receives a minimum guarantee of resources and quality-of-service, and conversely (2) enforces limits so that an app can not disrupt other concurrently-executing apps on the same machine.
 
 A corollary but also important function that the sandbox provides is the ability to meter an app's resource usage (e.g. storage usage, network traffic, and compute time); the resource limits also serve to prevent abuse and attacks by malicious apps.
 
-### Definition of the sandbox
+### Definition of the sandbox for Windows Web Apps
 
 Each app is viewed by the sandbox as a tree of _processes_, rooted by the app's main IIS (`w3wp.exe`) process.  Each app's lifetime begins with the creation of this `w3wp.exe` process, which, in turn, may spawn other child processes, such as `php-cgi.exe` or `node.exe`.  These processes are grouped together and are collectively subject to a _single_ set of limits, all enforced within the underlying Windows kernel.  It is common for a single app to have multiple processes involved in processing an incoming request.  The following table illustrates typical execution profiles and their "process groups," organized by programming language:
 
@@ -24,6 +24,13 @@ Each app is viewed by the sandbox as a tree of _processes_, rooted by the app's 
 The vast majority of the execution limits outlined in this article apply to the entire sandbox: that is, to all the processes in the tree.  For example, the memory allocated by `php-cgi.exe` and `w3wp.exe` _both_ count towards the _same_ memory quota.  Spawning additional processes will _not_ allow you to consume more memory!
 
 **TL;DR: Each Azure Web App (formerly known as site) has its own sandbox, consisting of _all_ the processing used in the app.**  
+
+### Definition of the sandbox for Windows Container Web Apps
+It is important to mention that Windows Container Web Apps runs inside a Hyper-V Container. In this case, Hyper-V is the sandbox for the application. 
+
+One advantage of using Hyper-V isolation is that there won't be any sandbox restrictions as in the sandbox for Windows Web Apps. 
+
+**The limitations for the Windows Web Apps sandbox are described in the following section.**
 
 ### App Service Plans and Sandbox Limits
 
