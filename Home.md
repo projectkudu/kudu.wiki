@@ -2,7 +2,7 @@ Kudu is the engine behind [git deployments in Azure App Service](https://www.win
 
 ## Getting help
 
-* Please file incidents in Azure, so we can better track and assist on this case:
+* Please file incidents in Azure, so we can better track issues and assist you.
   https://learn.microsoft.com/en-us/azure/azure-portal/supportability/how-to-create-azure-support-request
 * Post an issue in this GitHub project only for non-Azure related issues or questions for the Open Source project
 
