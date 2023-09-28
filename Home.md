@@ -2,14 +2,13 @@ Kudu is the engine behind [git deployments in Azure Web Sites](https://www.windo
 
 ## Getting help
 
-* Post to the [Azure Web App forum on MSDN](https://social.msdn.microsoft.com/Forums/azure/en-US/home?forum=windowsazurewebsitespreview)
-* Post an issue in this GitHub project
-* Go to the [Kudu room on JabbR](http://jabbr.net/#/rooms/kudu)
+* Please file incidents in Azure, so we can better track and assist on this case:
+  https://learn.microsoft.com/en-us/azure/azure-portal/supportability/how-to-create-azure-support-request
+* Post an issue in this GitHub project only for non-Azure related issues or questions for the Open Source project
 
+## Using git in Azure App Service
 
-## Using git in Azure Web Sites
-
-If you are using git to push to an Azure Web Site, this is the section you'll care most about.
+If you are using git to push to an Azure Web App, this is the section you'll care most about.
 
 ### Version of Kudu currently live in Azure
 
